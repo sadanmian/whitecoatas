@@ -42,7 +42,11 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    // The Redacto script can run before React hydrates. It writes its --cc-*
+    // theme variables onto <html> and adds redacto-icon--* classes to <body>.
+    // suppressHydrationWarning tells React to accept those attribute
+    // differences on these two elements only, not on their children.
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -62,6 +66,7 @@ export default function RootLayout({ children }) {
       <body
         className="antialiased"
         style={{ fontFamily: "'Varela Round', sans-serif" }}
+        suppressHydrationWarning
       >
         {children}
       </body>
