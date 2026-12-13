@@ -1,5 +1,5 @@
-import {
 import Odometer from "@/components/site/Odometer";
+import {
   FERGANA_GLANCE,
   FERGANA_PACKAGE,
   FERGANA_PACKAGE_TOTAL,
