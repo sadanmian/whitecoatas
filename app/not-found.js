@@ -1,101 +1,44 @@
-"use client";
-
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Home, ArrowLeft, Stethoscope, HeartPulse } from "lucide-react";
+import ArrowSwap from "@/components/site/ArrowSwap";
+import PhotoPrint from "@/components/site/PhotoPrint";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
 
+// 404. Royal panel, two prints; the second drops in and lands tilted (.n-fall).
+// Header and footer, no floating WhatsApp button.
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex items-center justify-center px-4 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-10 left-10 text-blue-200">
-          <Stethoscope size={120} />
-        </div>
-        <div className="absolute bottom-10 right-10 text-blue-200">
-          <HeartPulse size={100} />
-        </div>
-        <div className="absolute top-1/2 left-1/4 text-blue-200 transform -translate-y-1/2">
-          <Stethoscope size={80} />
-        </div>
-      </div>
-
-      <div className="text-center max-w-2xl mx-auto relative z-10">
-        {/* Animated 404 */}
-        <div className="mb-12">
-          <div className="relative">
-            <h1 className="text-8xl md:text-9xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-6 animate-pulse">
-              404
-            </h1>
-            <div className="absolute -top-2 -right-2 text-red-500 animate-bounce">
-              <HeartPulse size={40} />
-            </div>
-          </div>
-
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-blue-100">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-4 flex items-center justify-center gap-3">
-              <Stethoscope className="text-blue-600" size={32} />
-              Page Not Found
-            </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8">
-              It looks like this page has taken a medical leave! The page
-              you&apos;re looking for doesn&apos;t exist or has been moved to a
-              different location in our medical universe.
-            </p>
-
-            {/* Medical-themed illustration */}
-            <div className="flex justify-center mb-8">
-              <div className="relative">
-                <div className="w-32 h-32 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center">
-                  <Stethoscope className="text-blue-600" size={48} />
-                </div>
-                <div className="absolute -top-2 -right-2 w-8 h-8 bg-red-500 rounded-full flex items-center justify-center animate-pulse">
-                  <span className="text-white text-sm font-bold">!</span>
-                </div>
+    <>
+      <SiteHeader />
+      <div style={{ padding: "clamp(8px,1.2vw,16px)" }}>
+        <section style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
+          <div style={{ maxWidth: "1208px", margin: "0 auto", padding: "clamp(48px,6vw,88px) clamp(20px,3vw,32px) clamp(64px,8vw,112px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(430px,100%), 1fr))", gap: "clamp(40px,5vw,72px)", alignItems: "center" }}>
+            <div>
+              <p className="d-in1" style={{ margin: "0", fontSize: "17px", fontWeight: "600", color: "#DCE6FF", fontVariantNumeric: "tabular-nums" }}>Error 404</p>
+              <h1 style={{ margin: "14px 0 0", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(52px,7vw,92px)", fontWeight: "800", letterSpacing: "-0.035em", lineHeight: "0.97" }}>
+                <span className="d-w"><span>This</span></span>{" "}
+                <span className="d-w"><span style={{ animationDelay: ".07s" }}>page</span></span>{" "}
+                <span className="d-still" style={{ display: "inline-block", padding: "0 .16em .04em", borderRadius: ".14em", background: "#FF5B3A", color: "#0B1640", transform: "rotate(-2.5deg)" }}>isn&apos;t</span>{" "}
+                <span className="d-w"><span style={{ animationDelay: ".14s" }}>here.</span></span>
+              </h1>
+              <p className="d-in1 d-d3" style={{ margin: "26px 0 0", maxWidth: "480px", fontSize: "clamp(18px,1.6vw,20px)", lineHeight: "1.55", color: "#DCE6FF" }}>The link may be old, or the page has moved. The homepage has every country, every fee and the way to reach us.</p>
+              <div className="d-in1 d-d4" style={{ marginTop: "32px", display: "flex", gap: "24px", alignItems: "center", flexWrap: "wrap" }}>
+                <Link className="d-btn" href="/" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "56px", padding: "0 28px", borderRadius: "999px", background: "#FF5B3A", color: "#0B1640", fontWeight: "600", fontSize: "18px", textDecoration: "none" }}>
+                  Back to the homepage
+                  <ArrowSwap />
+                </Link>
+                <a href={waLink(WA_MESSAGES.notFound)} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", color: "#fff", fontSize: "18px", fontWeight: "500", textUnderlineOffset: "6px" }}>Or ask us on WhatsApp</a>
               </div>
             </div>
-
-            <div className="space-y-4">
-              <Link href="/" className="block">
-                <Button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                  <Home className="w-5 h-5 mr-2" />
-                  Return to Home
-                </Button>
-              </Link>
-
-              <button
-                onClick={() => window.history.back()}
-                className="mx-auto text-blue-600 hover:text-blue-700 font-medium px-6 py-3 rounded-full hover:bg-blue-50 transition-all duration-300 flex items-center gap-2"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Go Back to Previous Page
-              </button>
+            <div className="d-collage" style={{ position: "relative", width: "100%", maxWidth: "520px", aspectRatio: "1 / 0.92", justifySelf: "center" }}>
+              <PhotoPrint className="d-in1 d-d1 d-p1" style={{ left: "4%", top: "2%", width: "52%", aspectRatio: "4 / 5", transform: "rotate(-5deg)" }} un="5deg" src="/photos/bishkek.webp" width={1800} height={1350} sizes="(max-width: 600px) 52vw, 280px" priority alt="Bishkek under snow-covered mountains" tag="Bishkek is here" tagStyle={{ left: "16px", top: "-15px", transform: "rotate(-3deg)" }} />
+              <PhotoPrint className="n-fall" style={{ right: "2%", bottom: "0", width: "50%", aspectRatio: "4 / 5", transform: "rotate(13deg)" }} un="-13deg" src="/photos/tbilisi.webp" width={1800} height={1350} sizes="(max-width: 600px) 50vw, 270px" priority alt="Old Tbilisi above the river" tag="This page is not" tagStyle={{ right: "16px", bottom: "-15px", transform: "rotate(4deg)" }} />
             </div>
           </div>
-        </div>
-
-        {/* Additional help section */}
-        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 border border-blue-100">
-          <h3 className="text-lg font-semibold text-gray-800 mb-3">
-            Need Medical Education Assistance?
-          </h3>
-          <p className="text-gray-600 text-sm mb-4">
-            If you&apos;re looking for information about medical education
-            abroad, our home page has all the resources you need.
-          </p>
-          <div className="flex flex-wrap gap-2 justify-center">
-            <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">
-              Medical Universities
-            </span>
-            <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">
-              Study Abroad
-            </span>
-            <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
-              Admissions
-            </span>
-          </div>
-        </div>
+        </section>
       </div>
-    </div>
+      <SiteFooter credit="Photographs: Wikimedia Commons." />
+    </>
   );
 }
