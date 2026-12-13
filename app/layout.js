@@ -87,7 +87,6 @@ export default function RootLayout({ children }) {
     >
       <head>
         {/* The design stylesheet is a static file on purpose: see the note at its top. */}
-        {/* eslint-disable-next-line @next/next/no-css-tags -- must bypass the CSS build */}
         <link rel="stylesheet" href={`/design.css?v=${cssVersion}`} />
         <link rel="preconnect" href="https://cdn.redacto.tech" />
         <script async src={REDACTO_SCRIPT_SRC} />

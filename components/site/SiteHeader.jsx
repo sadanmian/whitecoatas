@@ -34,9 +34,9 @@ export default function SiteHeader({ onHome = false }) {
   return (
     <header className="d-head" style={{ position: "sticky", top: "0", zIndex: "20", background: "rgba(255,255,255,.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderBottom: "1px solid #E3E8F3" }}>
       <div className="d-head-in">
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "44px", textDecoration: "none", color: "#0B1640" }}>
-          <Image src="/brand/crest.png" alt="" width={44} height={44} style={{ width: "44px", height: "44px", display: "block" }} />
-          <span style={{ fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontWeight: "700", fontSize: "19px", letterSpacing: "-0.01em" }}>White Coat Abroad Studies</span>
+        {/* The owner's full logo (crest and wordmark), as on the live site: 64px wide. */}
+        <Link href="/" aria-label="White Coat Abroad Studies, home" style={{ display: "flex", alignItems: "center", flex: "none", minHeight: "44px", textDecoration: "none", color: "#0B1640" }}>
+          <Image src="/logo.png" alt="White Coat Abroad Studies" width={759} height={699} sizes="64px" priority style={{ width: "64px", height: "auto", display: "block" }} />
         </Link>
         <nav className="d-links" aria-label="Main">
           {NAV.map((n) => (
