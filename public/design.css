@@ -138,6 +138,9 @@ a{color:#1B4DBE}a:hover{color:#0B1640}
 .d-a>div{overflow:hidden}
 .d-in{width:100%;min-height:52px;padding:0 16px;border:1px solid #C9D1E6;border-radius:12px;background:#fff;font:400 16px 'Instrument Sans',system-ui,sans-serif;color:#0B1640;transition:border-color .2s,box-shadow .2s}
 .d-in:focus{outline:0;border-color:#1B4DBE;box-shadow:0 0 0 3px rgba(27,77,190,.18)}
+/* Not in the reference: the native select arrow sat against the field's right edge. It is
+   replaced with the fee rows' chevron (#3B4775, 1.8 stroke), 16px in from the edge. */
+select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%233B4775' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px 20px}
 @media (max-width:820px){
 .d-links{display:none}
 .d-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px}
