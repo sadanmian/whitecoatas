@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ArrowSwap from "@/components/site/ArrowSwap";
 import PhotoPrint from "@/components/site/PhotoPrint";
+import NotFoundMap from "@/components/site/NotFoundMap";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
@@ -33,7 +34,12 @@ export default function NotFound() {
             </div>
             <div className="d-collage" style={{ position: "relative", width: "100%", maxWidth: "520px", aspectRatio: "1 / 0.92", justifySelf: "center" }}>
               <PhotoPrint className="d-in1 d-d1 d-p1" style={{ left: "4%", top: "2%", width: "52%", aspectRatio: "4 / 5", transform: "rotate(-5deg)" }} un="5deg" src="/photos/bishkek.webp" width={1800} height={1350} sizes="(max-width: 600px) 52vw, 280px" priority alt="Bishkek under snow-covered mountains" tag="Bishkek is here" tagStyle={{ left: "16px", top: "-15px", transform: "rotate(-3deg)" }} />
-              <PhotoPrint className="n-fall" style={{ right: "2%", bottom: "0", width: "50%", aspectRatio: "4 / 5", transform: "rotate(13deg)" }} un="-13deg" src="/photos/tbilisi.webp" width={1800} height={1350} sizes="(max-width: 600px) 50vw, 270px" priority alt="Old Tbilisi above the river" tag="This page is not" tagStyle={{ right: "16px", bottom: "-15px", transform: "rotate(4deg)" }} />
+              {/* The second print drops in and lands tilted (.n-fall). It holds a drawn 404 map
+                  instead of the reference's Tbilisi photo, at the owner's request. */}
+              <div className="d-print n-fall" style={{ right: "2%", bottom: "0", width: "50%", aspectRatio: "4 / 5", transform: "rotate(13deg)", "--un": "-13deg" }}>
+                <div className="d-frame"><NotFoundMap /></div>
+                <span className="d-tag" style={{ right: "16px", bottom: "-15px", transform: "rotate(4deg)" }}>This page is not</span>
+              </div>
             </div>
           </div>
         </section>

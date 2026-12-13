@@ -310,3 +310,13 @@ a{color:#1B4DBE}a:hover{color:#0B1640}
 .d-map-pill{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:#0B1640;font:600 14px var(--font-instrument),system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 22px -12px rgba(11,22,64,.5);transition:background .2s}
 .d-map-pill:hover{background:#F1F4FB;color:#0B1640}
 @media (max-width:640px){.d-map-actions{position:static;padding:0 14px 14px}}
+
+/* ---- Not in the reference (owner's request, 13 Dec 2026): the 404 page's second print
+   holds a drawn map. After the print lands, the dotted route draws in and the pin drops. ---- */
+.n-route-draw{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+.n-route-draw{animation:n-route 1.1s cubic-bezier(.16,1,.3,1) 1.5s backwards}
+.n-pin{transform-box:fill-box;transform-origin:50% 100%;animation:n-pin .7s cubic-bezier(.34,1.56,.64,1) 2.3s backwards}
+}
+@keyframes n-route{from{stroke-dashoffset:1}}
+@keyframes n-pin{from{transform:translateY(-60px) scale(.6);opacity:0}}
