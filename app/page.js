@@ -1,29 +1,32 @@
-import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import CountriesSection from "@/components/CountriesSection";
-import UniversitiesSection from "@/components/UniversitiesSection";
-import ServicesSection from "@/components/ServicesSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import FAQSection from "@/components/FAQSection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import WhatsAppFab from "@/components/site/WhatsAppFab";
+import Hero from "@/components/home/Hero";
+import FactsStrip from "@/components/home/FactsStrip";
+import CountryPicker from "@/components/home/CountryPicker";
+import FeeList from "@/components/home/FeeList";
+import Payments from "@/components/home/Payments";
+import Commitments from "@/components/home/Commitments";
+import Office from "@/components/home/Office";
+import Faq from "@/components/home/Faq";
+import Contact from "@/components/home/Contact";
+import { PHOTO_CREDIT } from "@/lib/content/site";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
-      <Header />
-      <HeroSection />
-      <AboutSection />
-      <CountriesSection />
-      <UniversitiesSection />
-      <ServicesSection />
-      <TestimonialsSection />
-      <FAQSection />
-      <ContactSection />
-      <Footer />
-      <WhatsAppButton />
-    </div>
+    <>
+      <SiteHeader onHome />
+      <Hero />
+      <FactsStrip />
+      <CountryPicker />
+      <FeeList />
+      <Payments />
+      <Commitments />
+      <Office />
+      <Faq />
+      <Contact />
+      <SiteFooter credit={PHOTO_CREDIT} />
+      <WhatsAppFab />
+    </>
   );
 }
