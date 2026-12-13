@@ -16,7 +16,7 @@ export default function Office() {
             <div className="d-fig" style={{ aspectRatio: "1 / 1", borderRadius: "28px", background: "#DCE6FF" }}>
               <Image className="d-plx" src="/photos/office-desk.jpg" alt="The meeting table at the White Coat Abroad Studies office in Noida" width={1600} height={2133} sizes="(max-width: 900px) 92vw, 520px" />
             </div>
-            <PhotoPrint style={{ right: "0", bottom: "0", width: "46%", aspectRatio: "4 / 3", transform: "rotate(3deg)" }} un="-3deg" src="/photos/office-room.jpg" width={1600} height={1200} sizes="(max-width: 900px) 46vw, 270px" alt="The screen and window wall in the office meeting room" tag="Sector 142, Noida" tagStyle={{ left: "16px", bottom: "-15px", transform: "rotate(-3deg)" }} />
+            <PhotoPrint style={{ right: "0", bottom: "0", width: "46%", aspectRatio: "4 / 3", transform: "rotate(3deg)" }} un="-3deg" src="/photos/office-room.jpg" width={1600} height={1200} sizes="(max-width: 900px) 46vw, 270px" alt="The screen and window wall in the office meeting room" tag="Sector 142, Noida" tagClassName="d-tag-flip" tagStyle={{ left: "16px", bottom: "-15px", transform: "rotate(-3deg)" }} />
           </div>
           <div>
             <h2 style={{ margin: "0", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(40px,5vw,68px)", fontWeight: "800", letterSpacing: "-0.035em", lineHeight: "0.98" }}>Come and sit with us.</h2>

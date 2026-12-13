@@ -16,6 +16,7 @@ export default function PhotoPrint({
   priority = false,
   tag,
   tagStyle,
+  tagClassName = "",
   frameStyle,
   children,
 }) {
@@ -25,7 +26,7 @@ export default function PhotoPrint({
         <Image src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} />
       </div>
       {tag && (
-        <span className="d-tag" style={tagStyle}>
+        <span className={`d-tag${tagClassName ? " " + tagClassName : ""}`} style={tagStyle}>
           {tag}
         </span>
       )}

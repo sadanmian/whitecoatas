@@ -278,3 +278,8 @@ a{color:#1B4DBE}a:hover{color:#0B1640}
 .d-head-wa{margin-left:0}
 }
 @media (min-width:821px){.d-menu{display:none}}
+
+/* ---- Not in the reference: on narrow phones two tags ran past the viewport and caused a
+   horizontal scroll ("A batch leaving for SKMA, Shymkent" at 390px, "Sector 142, Noida"
+   at 360px). Below 520px they are centred under their print. ---- */
+@media (max-width:520px){.d-tag-flip{left:50% !important;translate:-50% 0}}
