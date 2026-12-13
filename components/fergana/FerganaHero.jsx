@@ -13,7 +13,7 @@ export default function FerganaHero() {
   return (
     <>
       <div style={{ padding: "clamp(8px,1.2vw,16px)" }}>
-        <section className="d-hero" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
+        <section className="d-hero d-tex" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
           <div style={{ maxWidth: "1208px", margin: "0 auto", padding: "clamp(28px,3.5vw,48px) clamp(20px,3vw,32px) clamp(56px,7vw,96px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(430px,100%), 1fr))", gap: "clamp(40px,5vw,72px)", alignItems: "center" }}>
             <div>
               <Link className="d-in1" href="/#countries" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", color: "#DCE6FF", fontSize: "15px", fontWeight: "500", textDecoration: "none" }}>
@@ -30,7 +30,7 @@ export default function FerganaHero() {
               </h1>
               <p className="d-in1 d-d3" style={{ margin: "26px 0 0", maxWidth: "520px", fontSize: "clamp(18px,1.6vw,20px)", lineHeight: "1.55", color: "#DCE6FF", textWrap: "pretty" }}>A government medical institute in Fergana City, Uzbekistan. MBBS / MD (General Medicine), taught in English, six years including the internship.</p>
               <div className="d-in1 d-d4" style={{ marginTop: "32px", display: "flex", gap: "24px", alignItems: "center", flexWrap: "wrap" }}>
-                <Button href={waLink(WA_MESSAGES.fergana)} external arrow style={{ minHeight: "56px", padding: "0 28px", fontSize: "18px" }}>Ask about Fergana</Button>
+                <Button href={waLink(WA_MESSAGES.fergana)} external arrow className="d-mag" style={{ minHeight: "56px", padding: "0 28px", fontSize: "18px" }}>Ask about Fergana</Button>
                 <a href="#fees" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", color: "#fff", fontSize: "18px", fontWeight: "500", textUnderlineOffset: "6px" }}>See the fees</a>
               </div>
             </div>
@@ -38,7 +38,7 @@ export default function FerganaHero() {
               <PhotoPrint className="d-in1 d-d1 d-p1" style={{ left: "20%", top: "0", width: "58%", aspectRatio: "4 / 5", transform: "rotate(3deg)" }} un="-3deg" src="/images/fmiph/campus-front.png" width={768} height={1024} sizes="(max-width: 600px) 58vw, 330px" priority alt="Front of the Fergana Medical Institute of Public Health building" tag="Campus front" tagStyle={{ right: "18px", top: "-15px", transform: "rotate(3deg)" }} />
               <PhotoPrint className="d-in1 d-d2 d-p2" style={{ left: "0", bottom: "2%", width: "56%", aspectRatio: "4 / 3", transform: "rotate(-5deg)" }} un="5deg" src="/images/fmiph/classroom.png" width={1024} height={768} sizes="(max-width: 600px) 56vw, 320px" priority alt="Medical students in a classroom at the institute" tag="A classroom" tagStyle={{ left: "18px", bottom: "-15px", transform: "rotate(-2deg)" }} />
               <div className="f-seal d-pop d-d4 d-p3" style={{ right: "1%", bottom: "12%", width: "27%", aspectRatio: "1 / 1", transform: "rotate(6deg)" }}>
-                <Image src="/images/fmiph/fmiph-logo.png" alt="Seal of the Fergana Medical Institute of Public Health" width={1024} height={1024} sizes="160px" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+                <Image src="/images/fmiph/fmiph-logo.png" alt="Seal of the Fergana Medical Institute of Public Health" width={1024} height={1024} sizes="160px" priority style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
             </div>
           </div>

@@ -13,7 +13,7 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <div style={{ padding: "clamp(8px,1.2vw,16px)" }}>
-        <section style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
+        <section className="d-tex" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
           <div style={{ maxWidth: "1208px", margin: "0 auto", padding: "clamp(48px,6vw,88px) clamp(20px,3vw,32px) clamp(64px,8vw,112px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(430px,100%), 1fr))", gap: "clamp(40px,5vw,72px)", alignItems: "center" }}>
             <div>
               <p className="d-in1" style={{ margin: "0", fontSize: "17px", fontWeight: "600", color: "#DCE6FF", fontVariantNumeric: "tabular-nums" }}>Error 404</p>
@@ -25,7 +25,7 @@ export default function NotFound() {
               </h1>
               <p className="d-in1 d-d3" style={{ margin: "26px 0 0", maxWidth: "480px", fontSize: "clamp(18px,1.6vw,20px)", lineHeight: "1.55", color: "#DCE6FF" }}>The link may be old, or the page has moved. The homepage has every country, every fee and the way to reach us.</p>
               <div className="d-in1 d-d4" style={{ marginTop: "32px", display: "flex", gap: "24px", alignItems: "center", flexWrap: "wrap" }}>
-                <Link className="d-btn" href="/" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "56px", padding: "0 28px", borderRadius: "999px", background: "#FF5B3A", color: "#0B1640", fontWeight: "600", fontSize: "18px", textDecoration: "none" }}>
+                <Link className="d-btn d-mag" href="/" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "56px", padding: "0 28px", borderRadius: "999px", background: "#FF5B3A", color: "#0B1640", fontWeight: "600", fontSize: "18px", textDecoration: "none" }}>
                   Back to the homepage
                   <ArrowSwap />
                 </Link>

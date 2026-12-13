@@ -34,6 +34,11 @@ function DrawnMap() {
         <text x="1006" y="371" fontSize="15" fontWeight="600" fill="#0B1640">Sector 142</text>
         <text x="1006" y="389" fontSize="13" fill="#52608F">Metro station</text>
       </g>
+      {/* Dotted route from the metro station to the office; draws in as the map scrolls into view. */}
+      <mask id="d-route-mask">
+        <path className="d-route-draw" d="M968 366C934 346 906 326 884 300S832 256 808 242" fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" pathLength="1" />
+      </mask>
+      <path d="M968 366C934 346 906 326 884 300S832 256 808 242" fill="none" stroke="#FF5B3A" strokeWidth="5" strokeLinecap="round" strokeDasharray="0.1 12" mask="url(#d-route-mask)" />
       <circle className="d-ping" cx="800" cy="232" r="13" fill="#FF5B3A" />
       <g className="d-pin">
         <path d="M800 236c-22-28-34-46-34-64a34 34 0 0 1 68 0c0 18-12 36-34 64z" fill="#FF5B3A" stroke="#0B1640" strokeWidth="2.5" strokeLinejoin="round" />

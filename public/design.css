@@ -346,3 +346,47 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
 @media (max-width:600px){.d-foot-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
 .d-foot-links{display:flex;flex-direction:column}
 @media (max-width:600px){.d-foot-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}}
+
+/* ---- Micro-interactions (owner's choice, 13 Dec 2026, canvas "Micro-interactions").
+   Static state first: texture, highlighter and route are fully drawn without motion.
+   Pointer effects are driven by components/site/MicroInteractions.jsx. ---- */
+
+/* 1. Texture on royal panels: a dot grid and a fine grain. */
+.d-tex{position:relative;isolation:isolate}
+.d-tex::before{content:"";position:absolute;inset:-48px 0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.15) 1.2px,transparent 1.7px);background-size:22px 22px}
+.d-tex::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/grain.svg);opacity:.13}
+
+/* 2. Highlighter under a few heading words. */
+.d-hl{background:linear-gradient(#FF5B3A,#FF5B3A) 0 94%/100% .24em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* 3. Photo prints tilt toward the pointer (vars set from script). */
+.d-frame{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:box-shadow .55s,transform .5s cubic-bezier(.16,1,.3,1)}
+
+/* 4. Cards catch the light. */
+.d-spot{overflow:hidden}
+.d-spot:not(.d-pay){position:relative}
+.d-spot>*{position:relative}
+.d-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.42),transparent 70%);opacity:0;transition:opacity .35s}
+.d-spot:hover::before{opacity:1}
+
+/* 5. Main buttons lean toward the pointer (translate set from script). */
+.d-btn.d-mag{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,translate .45s cubic-bezier(.16,1,.3,1)}
+
+/* 6. The route on the office map. */
+.d-route-draw{stroke-dasharray:1;stroke-dashoffset:0}
+
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.d-tex::before{animation:d-texdots linear both;animation-timeline:view()}
+@keyframes d-texdots{from{transform:translateY(32px)}to{transform:translateY(-32px)}}
+.d-tex::after{animation:d-texgrain linear both;animation-timeline:view()}
+@keyframes d-texgrain{to{background-position:0 -220px}}
+.d-hl{animation:d-hl linear both;animation-timeline:view();animation-range:entry 70% cover 45%}
+@keyframes d-hl{from{background-size:0% .24em}}
+/* The route path sits in an SVG mask, which has no box of its own, so it reads the map's timeline. */
+.d-map{view-timeline:--d-map block}
+.d-route-draw{animation:d-route linear both;animation-timeline:--d-map;animation-range:entry 25% cover 55%}
+@keyframes d-route{from{stroke-dashoffset:1}}
+}
+}
+@media (prefers-reduced-motion:reduce){.d-frame{transition:box-shadow .55s}}

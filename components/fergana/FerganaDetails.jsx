@@ -34,12 +34,12 @@ export default function FerganaDetails() {
       <section id="fees" style={{ background: "#F5F7FC", borderTop: "1px solid #E3E8F3", borderBottom: "1px solid #E3E8F3" }}>
         <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "clamp(56px,7vw,88px) 24px" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(380px,100%), 1fr))", gap: "20px 64px", alignItems: "end" }}>
-            <h2 style={H2}>The fee, year by year.</h2>
+            <h2 style={H2}>The fee, <span className="d-hl">year by year</span>.</h2>
             <p style={{ margin: "0", maxWidth: "520px", fontSize: "17px", lineHeight: "1.6", color: "#3B4775" }}>MBBS fee structure for 2026-27, in US dollars. Hostel and mess are compulsory in the first and second years. From the third year they are optional.</p>
           </div>
           <div style={{ marginTop: "40px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px,100%), 1fr))", gap: "20px", fontVariantNumeric: "tabular-nums" }}>
             {FERGANA_YEARS.map((y) => (
-              <div key={y.label} className="f-year d-rise" style={{ padding: "clamp(26px,3vw,38px)", borderRadius: "28px", ...y.card }}>
+              <div key={y.label} className="f-year d-rise d-spot" style={{ padding: "clamp(26px,3vw,38px)", borderRadius: "28px", ...y.card }}>
                 <div style={{ fontSize: "18px", fontWeight: "600" }}>{y.label}</div>
                 <div style={{ marginTop: "22px", fontFamily: DISPLAY, fontSize: "clamp(44px,5vw,68px)", fontWeight: "800", letterSpacing: "-0.04em", lineHeight: "0.9" }}>{y.total}</div>
                 <dl style={{ margin: "26px 0 0", fontSize: "16px" }}>

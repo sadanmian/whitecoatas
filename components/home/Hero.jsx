@@ -8,7 +8,7 @@ import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
 export default function Hero() {
   return (
     <div style={{ padding: "clamp(8px,1.2vw,16px)" }}>
-      <section className="d-hero" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
+      <section className="d-hero d-tex" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
         <div style={{ maxWidth: "1208px", margin: "0 auto", padding: "clamp(40px,5.5vw,80px) clamp(20px,3vw,32px) clamp(56px,7vw,104px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(430px,100%), 1fr))", gap: "clamp(40px,5vw,72px)", alignItems: "center" }}>
           <div>
             <h1 style={{ margin: "0", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(52px,7vw,92px)", fontWeight: "800", letterSpacing: "-0.035em", lineHeight: "0.97" }}>
@@ -20,7 +20,7 @@ export default function Hero() {
             </h1>
             <p className="d-in1 d-d3" style={{ margin: "28px 0 0", maxWidth: "520px", fontSize: "clamp(18px,1.6vw,20px)", lineHeight: "1.55", color: "#DCE6FF", textWrap: "pretty" }}>A NEET rank can close a government college. It can&apos;t close medicine. Medical universities in six countries, with the complete fee in writing before you pay.</p>
             <div className="d-in1 d-d4" style={{ marginTop: "34px", display: "flex", gap: "24px", alignItems: "center", flexWrap: "wrap" }}>
-              <Button href={waLink(WA_MESSAGES.neet)} external arrow style={{ minHeight: "56px", padding: "0 28px", fontSize: "18px" }}>Send your NEET score</Button>
+              <Button href={waLink(WA_MESSAGES.neet)} external arrow className="d-mag" style={{ minHeight: "56px", padding: "0 28px", fontSize: "18px" }}>Send your NEET score</Button>
               <a href="#fees" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", color: "#fff", fontSize: "18px", fontWeight: "500", textUnderlineOffset: "6px" }}>Read every fee</a>
             </div>
           </div>

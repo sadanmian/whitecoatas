@@ -37,7 +37,7 @@ export default function FeeList() {
     <section id="fees" style={{ background: "#F5F7FC", borderTop: "1px solid #E3E8F3", borderBottom: "1px solid #E3E8F3" }}>
       <div style={{ maxWidth: "1240px", margin: "0 auto", padding: "clamp(56px,7vw,88px) 24px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(380px,100%), 1fr))", gap: "20px 64px", alignItems: "end" }}>
-          <h2 style={{ margin: "0", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(40px,5vw,68px)", fontWeight: "800", letterSpacing: "-0.035em", lineHeight: "0.98" }}>Every fee, as printed.</h2>
+          <h2 style={{ margin: "0", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(40px,5vw,68px)", fontWeight: "800", letterSpacing: "-0.035em", lineHeight: "0.98" }}>Every fee, <span className="d-hl">as printed</span>.</h2>
           <p style={{ margin: "0", maxWidth: "520px", fontSize: "17px", lineHeight: "1.6", color: "#3B4775" }}>Sixteen state medical universities in Russia. Every figure is copied from the printed fee sheet, in the currency it was printed in. Open a row to see the sheet itself.</p>
         </div>
         <div role="group" aria-label="Filter universities" style={{ marginTop: "36px", display: "flex", gap: "10px", flexWrap: "wrap" }}>

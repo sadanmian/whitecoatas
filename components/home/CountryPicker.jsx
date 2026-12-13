@@ -32,7 +32,7 @@ export default function CountryPicker() {
             ))}
           </div>
         </div>
-        <div style={{ borderRadius: "28px", overflow: "hidden", background: "#fff", border: "1px solid #E3E8F3" }}>
+        <div className="d-spot" style={{ borderRadius: "28px", overflow: "hidden", background: "#fff", border: "1px solid #E3E8F3" }}>
           <div style={{ position: "relative", aspectRatio: "16 / 10", background: "#DCE6FF", overflow: "hidden" }}>
             {COUNTRIES.map((c, i) => (i === 0 || i === sel || near) && (
               <Image key={c.name} className={`d-shot${i === sel ? " on" : ""}`} src={c.img} alt={c.alt} width={c.w} height={c.h} sizes="(max-width: 900px) 100vw, 620px" style={{ objectPosition: c.pos }} />

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import MicroInteractions from "@/components/site/MicroInteractions";
 
 // Display face. Variable font with its optical-size axis, as the reference loads it
 // (opsz 12..96). The reference uses weights 600 to 800 of the weight axis.
@@ -105,6 +106,7 @@ export default function RootLayout({ children }) {
           }}
         >
           {children}
+          <MicroInteractions />
         </div>
       </body>
     </html>

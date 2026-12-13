@@ -148,6 +148,12 @@ One easing for almost everything: `cubic-bezier(.16, 1, .3, 1)`. The headline st
   one covers them while a tracker highlights the current payment; divider lines draw in; photos move
   inside their frames; the map pin drops in.
 - **On hover and press:** arrow swap, print straighten, row tint, chip press, country name nudge.
+- **Micro-interactions (owner's choice, 2026-12-13):** a dot grid and fine grain on royal panels
+  that drift on scroll (`.d-tex`); a coral highlighter under a few heading words (`.d-hl`, at most
+  one phrase per heading, three headings site-wide); print photos tilt toward the pointer; payment,
+  year and country cards catch a soft light (`.d-spot`); main buttons lean toward the pointer
+  (`.d-mag`, primary buttons only); the office map route draws on scroll. Pointer effects live in
+  `components/site/MicroInteractions.jsx` and run only for a fine pointer without reduced motion.
 
 Rules:
 

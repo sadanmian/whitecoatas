@@ -41,7 +41,7 @@ export default function SiteFooter({ credit, cta }) {
   const row = cta === false ? null : cta || NEET_CTA;
   return (
     <footer className="d-foot" style={{ padding: "clamp(8px,1.2vw,16px)" }}>
-      <div style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
+      <div className="d-tex" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
         <div style={{ maxWidth: "1208px", margin: "0 auto", padding: "clamp(44px,5vw,64px) clamp(20px,3vw,32px) 24px" }}>
 
           {row && (
@@ -50,7 +50,7 @@ export default function SiteFooter({ credit, cta }) {
               <div style={{ display: "flex", flexDirection: "column", gap: "18px", alignItems: "flex-start" }}>
                 <p style={{ margin: "0", maxWidth: "460px", fontSize: "18px", lineHeight: "1.55", color: "#DCE6FF" }}>{row.body}</p>
                 <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-                  <a className="d-btn d-foot-btn" href={row.href} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "54px", padding: "0 24px", borderRadius: "999px", background: "#FF5B3A", color: "#0B1640", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>
+                  <a className="d-btn d-foot-btn d-mag" href={row.href} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "54px", padding: "0 24px", borderRadius: "999px", background: "#FF5B3A", color: "#0B1640", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>
                     <WhatsAppIcon />
                     {row.label}
                     <ArrowSwap />
