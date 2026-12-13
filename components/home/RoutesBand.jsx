@@ -34,7 +34,7 @@ export default function RoutesBand({ selected, onPick }) {
   const lit = hover >= 0 ? hover : selected;
 
   return (
-    <div className="d-routes d-tex" aria-hidden="true" onMouseLeave={() => setHover(-1)} style={{ position: "relative", marginBottom: "clamp(32px,4vw,56px)", borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
+    <div className="d-routes" aria-hidden="true" onMouseLeave={() => setHover(-1)} style={{ position: "relative", marginBottom: "clamp(32px,4vw,56px)", borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
       <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} preserveAspectRatio="xMidYMin meet" style={{ position: "absolute", inset: "0", width: "100%", height: "100%" }}>
         {COUNTRIES.map((c, i) => {
           const [x, y] = POINTS[c.name];

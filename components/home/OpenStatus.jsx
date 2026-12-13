@@ -28,7 +28,8 @@ function officeState(now) {
   return { workDay, isOpen, status };
 }
 
-export default function OpenStatus() {
+// onRoyal: colours for the royal office panel (white text, faint white rules).
+export default function OpenStatus({ onRoyal = false }) {
   const [state, setState] = useState(null);
 
   useEffect(() => {
@@ -45,13 +46,13 @@ export default function OpenStatus() {
 
   return (
     <>
-      <div role="status" style={{ marginTop: "24px", display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "40px", padding: "0 16px", borderRadius: "999px", background: "#fff", border: "1px solid #D9E0F0", fontSize: "15px", fontWeight: "600" }}>
+      <div role="status" style={{ marginTop: "24px", display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "40px", padding: "0 16px", borderRadius: "999px", background: "#fff", border: "1px solid #D9E0F0", color: "#0B1640", fontSize: "15px", fontWeight: "600" }}>
         {state && <span aria-hidden="true" style={{ width: "10px", height: "10px", borderRadius: "50%", background: state.isOpen ? "#1E9E62" : "#C2452D" }}></span>}
         {state ? state.status : "Monday to Saturday, 11 AM to 6 PM"}
       </div>
-      <dl style={{ margin: "18px 0 0", maxWidth: "420px", display: "flex", flexDirection: "column", fontSize: "16px", color: "#3B4775", fontVariantNumeric: "tabular-nums" }}>
+      <dl className={onRoyal ? "d-hours-royal" : undefined} style={{ margin: "18px 0 0", maxWidth: "420px", display: "flex", flexDirection: "column", fontSize: "16px", color: onRoyal ? "#DCE6FF" : "#3B4775", fontVariantNumeric: "tabular-nums" }}>
         {days.map((d) => (
-          <div key={d.d} className={`d-day${d.on ? " on" : ""}`} style={{ display: "flex", justifyContent: "space-between", gap: "20px", padding: "12px 0", borderTop: "1px solid #D9E0F0" }}>
+          <div key={d.d} className={`d-day${d.on ? " on" : ""}`} style={{ display: "flex", justifyContent: "space-between", gap: "20px", padding: "12px 0", borderTop: onRoyal ? "1px solid rgba(255,255,255,.22)" : "1px solid #D9E0F0" }}>
             <dt>{d.d}<span className="d-today">Today</span></dt>
             <dd style={{ margin: "0" }}>{d.t}</dd>
           </div>

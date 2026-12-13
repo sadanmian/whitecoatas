@@ -41,7 +41,7 @@ export default function SiteFooter({ credit, cta }) {
   const row = cta === false ? null : cta || NEET_CTA;
   return (
     <footer className="d-foot" style={{ padding: "clamp(8px,1.2vw,16px)" }}>
-      <div className="d-tex" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
+      <div style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
         <div style={{ maxWidth: "1208px", margin: "0 auto", padding: "clamp(44px,5vw,64px) clamp(20px,3vw,32px) 24px" }}>
 
           {row && (

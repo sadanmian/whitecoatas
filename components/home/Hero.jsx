@@ -8,7 +8,7 @@ import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
 export default function Hero() {
   return (
     <div style={{ padding: "clamp(8px,1.2vw,16px)" }}>
-      <section className="d-hero d-tex" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
+      <section className="d-hero" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
         <div style={{ maxWidth: "1208px", margin: "0 auto", padding: "clamp(40px,5.5vw,80px) clamp(20px,3vw,32px) clamp(56px,7vw,104px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(430px,100%), 1fr))", gap: "clamp(40px,5vw,72px)", alignItems: "center" }}>
           <div>
             <h1 style={{ margin: "0", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(52px,7vw,92px)", fontWeight: "800", letterSpacing: "-0.035em", lineHeight: "0.97" }}>

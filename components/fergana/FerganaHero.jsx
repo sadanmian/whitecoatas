@@ -13,7 +13,7 @@ export default function FerganaHero() {
   return (
     <>
       <div style={{ padding: "clamp(8px,1.2vw,16px)" }}>
-        <section className="d-hero d-tex" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
+        <section className="d-hero" style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff", overflow: "hidden" }}>
           <div style={{ maxWidth: "1208px", margin: "0 auto", padding: "clamp(28px,3.5vw,48px) clamp(20px,3vw,32px) clamp(56px,7vw,96px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(430px,100%), 1fr))", gap: "clamp(40px,5vw,72px)", alignItems: "center" }}>
             <div>
               <Link className="d-in1" href="/#countries" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", color: "#DCE6FF", fontSize: "15px", fontWeight: "500", textDecoration: "none" }}>

@@ -7,7 +7,7 @@ import { useEffect } from "react";
 //   .d-print   the photo inside a print tilts in 3D toward the pointer (--rx/--ry on .d-frame)
 //   .d-spot    a soft light follows the pointer across a card (--mx/--my)
 //   .d-mag     a main button leans a few pixels toward the pointer (translate)
-//   .d-tex     the royal panels' dots swell and brighten around the pointer (--tx/--ty)
+//   .d-photo   a royal panel's photo shows in full colour around the pointer (--tx/--ty)
 // Only for a fine pointer that can hover, and never with reduced motion set.
 
 const TILT = 9; // degrees at the print's edge
@@ -67,7 +67,7 @@ export default function MicroInteractions() {
         spot.style.setProperty("--my", `${Math.round(e.clientY - r.top)}px`);
       }
 
-      const tex = t && t.closest(".d-tex");
+      const tex = t && t.closest(".d-photo");
       if (active.tex && active.tex !== tex) reset(active.tex, "tex");
       active.tex = tex;
       if (tex) {

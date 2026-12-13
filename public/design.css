@@ -351,12 +351,18 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
    Static state first: texture, highlighter and route are fully drawn without motion.
    Pointer effects are driven by components/site/MicroInteractions.jsx. ---- */
 
-/* 1. Reactive dots on royal panels (owner's pick "D", 13 Dec 2026): faint dots everywhere,
-   bright dots only around the pointer (--tx/--ty from MicroInteractions.jsx). */
-.d-tex{position:relative;isolation:isolate}
-.d-tex::before,.d-tex::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-size:22px 22px}
-.d-tex::before{background-image:radial-gradient(rgba(255,255,255,.14) 1.1px,transparent 1.6px)}
-.d-tex::after{background-image:radial-gradient(#fff 2.6px,transparent 3.2px);-webkit-mask-image:radial-gradient(220px circle at var(--tx,-999px) var(--ty,-999px),#000,transparent 72%);mask-image:radial-gradient(220px circle at var(--tx,-999px) var(--ty,-999px),#000,transparent 72%)}
+/* 1. A photo behind the royal panels (owner's pick, 13 Dec 2026; components/site/PanelPhoto.jsx):
+   blue duotone, a royal scrim for the words, full colour under the pointer (--tx/--ty). */
+.d-photo{position:relative;isolation:isolate;view-timeline:--d-photo block}
+.d-ph{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.d-ph>div{position:absolute;inset:0;overflow:hidden}
+.d-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.16}
+.d-ph-base{background:#1B4DBE}
+.d-ph-base img{filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;opacity:.5}
+.d-ph-scrim{background:linear-gradient(90deg,#1B4DBE 0%,rgba(27,77,190,.92) 34%,rgba(27,77,190,.3) 70%,rgba(27,77,190,.08))}
+.d-ph-scrim.even{background:rgba(27,77,190,.8)}
+.d-ph-torch{-webkit-mask-image:radial-gradient(230px circle at var(--tx,-999px) var(--ty,-999px),#000 35%,transparent 75%);mask-image:radial-gradient(230px circle at var(--tx,-999px) var(--ty,-999px),#000 35%,transparent 75%)}
+@media (max-width:820px){.d-ph-scrim{background:rgba(27,77,190,.74)}}
 
 /* 2. Highlighter under a few heading words. */
 .d-hl{background:linear-gradient(#FF5B3A,#FF5B3A) 0 94%/100% .24em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -389,8 +395,8 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
 
 @media (prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
-.d-tex::before,.d-tex::after{animation:d-texslide linear both;animation-timeline:view()}
-@keyframes d-texslide{from{background-position:0 28px}to{background-position:0 -28px}}
+.d-ph img{animation:d-phpar linear both;animation-timeline:--d-photo}
+@keyframes d-phpar{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
 .d-route{animation:d-route-arc linear both;animation-timeline:--d-routes}
 @keyframes d-route-arc{from{stroke-dashoffset:1}}
 .d-hl{animation:d-hl linear both;animation-timeline:view();animation-range:entry 70% cover 45%}
@@ -402,3 +408,4 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
 }
 }
 @media (prefers-reduced-motion:reduce){.d-frame{transition:box-shadow .55s}}
+.d-hours-royal .d-day.on{color:#fff}
