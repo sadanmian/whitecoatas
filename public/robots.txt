@@ -5,7 +5,7 @@ Allow: /
 Disallow: /internal-support
 
 # Sitemap
-Sitemap: https://whitecoatas.com/sitemap.xml
+Sitemap: https://whitecoatas.in/sitemap.xml
 
 # Crawl-delay
 Crawl-delay: 1

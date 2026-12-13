@@ -26,6 +26,7 @@ const REDACTO_SCRIPT_SRC =
   "&workspace_uuid=7b62fb27-24fb-46e0-86b4-74eff90558e9";
 
 export const metadata = {
+  metadataBase: new URL("https://whitecoatas.in"),
   title: "WhiteCoatAs - Your Gateway to Global Medical Education",
   description:
     "Trusted partner for affordable, quality MBBS abroad. Expert guidance for medical education in Russia, Georgia, Kazakhstan, and more. Start your doctor journey today!",
@@ -39,7 +40,7 @@ export const metadata = {
     title: "WhiteCoatAs - Your Gateway to Global Medical Education",
     description:
       "Trusted partner for affordable, quality MBBS abroad. Expert guidance for medical education worldwide.",
-    url: "https://whitecoatas.com",
+    url: "https://whitecoatas.in",
     siteName: "WhiteCoatAs",
     type: "website",
     locale: "en_US",
@@ -55,7 +56,7 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#2563eb",
+  themeColor: "#1B4DBE",
 };
 
 export default function RootLayout({ children }) {
