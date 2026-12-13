@@ -15,6 +15,9 @@ It must never look generated. That means:
 
 - No invented proof: no made-up student counts, ratings, testimonials, logos or awards.
 - No icon in front of every line, no badge or eyebrow label above headings, no emoji.
+- Icons come from Phosphor (`@phosphor-icons/react`, "bold" weight, through `components/site/Icons.jsx`),
+  chosen by the owner on 2026-12-13. Use one only where it says what will happen: call, WhatsApp,
+  email, map or directions, hours. Never on headings, fee rows, FAQ, commitments or the facts strip.
 - No gradient backgrounds, gradient text, glass cards or coloured side-borders on cards.
 - No stock photos. Use only the photographs in `public/photos`, `public/images/fmiph` and the fee
   sheets in `public/russia`.
@@ -127,7 +130,11 @@ Cards on the page use a 1px `line` border and no shadow.
 - **Payment card:** 28px radius card that sticks under the header so the cards stack as you scroll.
 - **Accordion:** plus icon that rotates 45 degrees; the answer opens with `grid-template-rows`.
 - **Input:** 52px tall, `line-strong` border, royal border and a soft royal ring on focus.
-- **Floating WhatsApp button:** coral circle bottom right that widens to show its label on hover.
+- **Floating WhatsApp button:** removed on 2026-12-13 at the owner's request; the sticky header's
+  "WhatsApp us" pill (with the WhatsApp icon) is always in view.
+- **Footer:** an inset royal panel like the hero (owner's choice, 2026-12-13): optional headline row
+  with WhatsApp and call buttons, then four labelled columns (brand, Visit us, Talk to us, Explore),
+  then the credit line and "Back to top".
 
 ## 7. Motion
 
@@ -141,6 +148,24 @@ One easing for almost everything: `cubic-bezier(.16, 1, .3, 1)`. The headline st
   one covers them while a tracker highlights the current payment; divider lines draw in; photos move
   inside their frames; the map pin drops in.
 - **On hover and press:** arrow swap, print straighten, row tint, chip press, country name nudge.
+- **Micro-interactions (owner's choice, 2026-12-13):** royal panels stay plain (no texture); the
+  office section's royal panel carries the office desk photo in a blue duotone that drifts on scroll
+  and shows in full colour under the pointer (`components/site/PanelPhoto.jsx`); flight routes from
+  India to the six countries on a royal band above the country picker, the selected one coral,
+  clickable to pick (`components/home/RoutesBand.jsx`); a coral highlighter under a few heading words (`.d-hl`, at most
+  one phrase per heading, three headings site-wide); print photos tilt toward the pointer; payment,
+  year and country cards catch a soft light (`.d-spot`); main buttons lean toward the pointer
+  (`.d-mag`, primary buttons only); the office map route draws on scroll. Pointer effects live in
+  `components/site/MicroInteractions.jsx` and run only for a fine pointer without reduced motion.
+- **More enhancements (owner's go-ahead, 2026-12-13):** payment amounts and Fergana year totals
+  roll in like an odometer (`components/site/Odometer.jsx`; the server renders the final figure);
+  a closed fee row shows a peek of its printed sheet beside a mouse pointer; a compare panel puts up
+  to three Russian universities side by side with the printed figures only, never added up or
+  converted (`components/home/FeeCompare.jsx`); the call-back form shows the WhatsApp message live
+  in a chat bubble; copy buttons beside the phone number and email (`components/site/CopyButton.jsx`);
+  swipe between countries on touch screens, with dots; the Uzbekistan photo grows into the Fergana
+  hero print through a view transition (`.d-vt-fergana`); royal share cards for links
+  (`lib/ogCard.js`, `opengraph-image.js`).
 
 Rules:
 
