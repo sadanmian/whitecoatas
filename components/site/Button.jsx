@@ -8,7 +8,8 @@ import ArrowSwap from "./ArrowSwap";
 const VARIANTS = {
   primary: { className: "d-btn", style: { background: "#FF5B3A", color: "#0B1640" } },
   secondary: { className: "d-btn", style: { background: "#0B1640", color: "#fff" } },
-  outline: { className: "d-out", style: { border: "1.5px solid #0B1640", color: "#0B1640" } },
+  // Text colour comes from .d-out in design.css: an inline colour would beat the hover rule.
+  outline: { className: "d-out", style: { border: "1.5px solid #0B1640" } },
 };
 
 export default function Button({

@@ -102,6 +102,10 @@ a{color:#1B4DBE}a:hover{color:#0B1640}
 .d-line{background:linear-gradient(#2B3970,#2B3970) 0 0/100% 1px no-repeat}
 .d-out{transition:background .25s,color .25s}
 .d-out:hover{background:#0B1640;color:#fff}
+/* Not in the reference: there the button's inline navy colour beat this hover rule, so the
+   text vanished on the navy fill. The resting colour lives here instead of inline. */
+.d-out{color:#0B1640}
+.d-out:focus-visible{background:#0B1640;color:#fff}
 .d-map{display:block;position:relative;overflow:hidden;border-radius:28px;border:1px solid #D9E0F0;background:#E9EEF8;text-decoration:none;color:#0B1640}
 .d-map svg{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
 .d-map:hover svg{transform:scale(1.035)}

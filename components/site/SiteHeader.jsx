@@ -65,7 +65,7 @@ export default function SiteHeader({ onHome = false }) {
               {n.label}
             </a>
           ))}
-          <a className="d-out" href={PHONE_TEL} onClick={close} style={{ marginTop: "20px", display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 24px", borderRadius: "999px", border: "1.5px solid #0B1640", color: "#0B1640", fontWeight: "600", fontSize: "17px", textDecoration: "none", fontVariantNumeric: "tabular-nums" }}>Call {PHONE_SHORT}</a>
+          <a className="d-out" href={PHONE_TEL} onClick={close} style={{ marginTop: "20px", display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 24px", borderRadius: "999px", border: "1.5px solid #0B1640", fontWeight: "600", fontSize: "17px", textDecoration: "none", fontVariantNumeric: "tabular-nums" }}>Call {PHONE_SHORT}</a>
         </nav>
       </div>
     </header>
