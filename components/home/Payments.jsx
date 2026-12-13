@@ -1,4 +1,5 @@
 import { PAYMENTS, PAYMENT_STEPS } from "@/lib/content/payments";
+import Odometer from "@/components/site/Odometer";
 
 // #money. The left column sticks at 108px with the heading and the five-item tracker
 // (.d-spy). The five cards each stick 16px lower than the last so they stack; with
@@ -22,7 +23,7 @@ export default function Payments() {
           <div>
             {PAYMENTS.map((p) => (
               <div key={p.title} className="d-pay d-spot" style={p.style}>
-                <div style={{ fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(46px,6vw,80px)", fontWeight: "800", letterSpacing: "-0.04em", lineHeight: "0.9" }}>{p.amount}</div>
+                <div style={{ fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(46px,6vw,80px)", fontWeight: "800", letterSpacing: "-0.04em", lineHeight: "0.9" }}><Odometer value={p.amount} /></div>
                 <div>
                   <div style={{ fontSize: "20px", fontWeight: "600" }}>{p.title}</div>
                   <p style={{ margin: "6px 0 0", maxWidth: "440px", fontSize: "16px", lineHeight: "1.5", color: p.bodyColor }}>{p.body}</p>

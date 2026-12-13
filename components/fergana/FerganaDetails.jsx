@@ -1,4 +1,5 @@
 import {
+import Odometer from "@/components/site/Odometer";
   FERGANA_GLANCE,
   FERGANA_PACKAGE,
   FERGANA_PACKAGE_TOTAL,
@@ -41,7 +42,7 @@ export default function FerganaDetails() {
             {FERGANA_YEARS.map((y) => (
               <div key={y.label} className="f-year d-rise d-spot" style={{ padding: "clamp(26px,3vw,38px)", borderRadius: "28px", ...y.card }}>
                 <div style={{ fontSize: "18px", fontWeight: "600" }}>{y.label}</div>
-                <div style={{ marginTop: "22px", fontFamily: DISPLAY, fontSize: "clamp(44px,5vw,68px)", fontWeight: "800", letterSpacing: "-0.04em", lineHeight: "0.9" }}>{y.total}</div>
+                <div style={{ marginTop: "22px", fontFamily: DISPLAY, fontSize: "clamp(44px,5vw,68px)", fontWeight: "800", letterSpacing: "-0.04em", lineHeight: "0.9" }}><Odometer value={y.total} /></div>
                 <dl style={{ margin: "26px 0 0", fontSize: "16px" }}>
                   {y.rows.map(([k, v, nowrap]) => (
                     <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: "16px", padding: "12px 0", borderTop: `1px solid ${y.rule}` }}>

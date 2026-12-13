@@ -427,3 +427,12 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
 .d-wa-line{display:block}
 @media (prefers-reduced-motion:no-preference){.d-wa-line{animation:d-waline .28s ease-out both}}
 @keyframes d-waline{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Odometer figures (components/site/Odometer.jsx): payment amounts and Fergana year totals. */
+.d-odo-d{position:relative;display:inline-block;overflow:hidden;vertical-align:top;line-height:inherit}
+.d-odo-ghost{visibility:hidden}
+.d-odo-strip{position:absolute;left:50%;top:0;display:flex;flex-direction:column;align-items:center;translate:-50% 0;transform:translateY(calc(var(--d) * -10%))}
+.d-odo-strip>span{display:block;height:var(--odo-h,1lh)}
+.d-odo-d{height:var(--odo-h,1lh)}
+.d-odo.armed .d-odo-strip{transform:translateY(0);transition:none}
+.d-odo.on .d-odo-strip{transform:translateY(calc(var(--d) * -10%));transition:transform 1.1s cubic-bezier(.2,.9,.25,1) calc(var(--k) * 70ms)}
