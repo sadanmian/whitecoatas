@@ -1,6 +1,5 @@
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import WhatsAppFab from "@/components/site/WhatsAppFab";
 import Hero from "@/components/home/Hero";
 import FactsStrip from "@/components/home/FactsStrip";
 import CountryPicker from "@/components/home/CountryPicker";
@@ -47,7 +46,6 @@ export default function Home() {
       <Faq />
       <Contact />
       <SiteFooter credit={PHOTO_CREDIT} cta={false} />
-      <WhatsAppFab />
     </>
   );
 }

@@ -1,6 +1,5 @@
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import WhatsAppFab from "@/components/site/WhatsAppFab";
 import FerganaHero from "@/components/fergana/FerganaHero";
 import FerganaDetails from "@/components/fergana/FerganaDetails";
 import CampusReel from "@/components/fergana/CampusReel";
@@ -31,7 +30,6 @@ export default function FerganaMedicalInstitutePage() {
       <CampusReel />
       <FerganaMore />
       <SiteFooter credit="Photographs: Fergana Medical Institute of Public Health." cta={FERGANA_CTA} />
-      <WhatsAppFab />
     </>
   );
 }

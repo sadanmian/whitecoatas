@@ -1,7 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import WhatsAppFab from "@/components/site/WhatsAppFab";
 import Toc from "@/components/privacy/Toc";
 import PolicySections from "@/components/privacy/PolicySections";
 import { PRIVACY_EFFECTIVE, PRIVACY_INTRO, PRIVACY_SECTIONS } from "@/lib/content/privacy";
@@ -42,7 +41,6 @@ export default function PrivacyPolicyPage() {
         <PolicySections />
       </div>
       <SiteFooter />
-      <WhatsAppFab />
     </>
   );
 }
