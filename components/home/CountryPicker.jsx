@@ -19,6 +19,22 @@ export default function CountryPicker() {
   // so a phone does not download six photos on page load.
   const sectionRef = useRef(null);
   const near = useNear(sectionRef, "200px 0px");
+  // On a touch screen, swiping the photo left or right moves to the next or previous
+  // country. Mostly-vertical moves are left to the page scroll (touch-action: pan-y).
+  const swipe = useRef(null);
+  const onDown = (e) => {
+    if (e.pointerType === "mouse") return;
+    swipe.current = { x: e.clientX, y: e.clientY };
+  };
+  const onUp = (e) => {
+    const s = swipe.current;
+    swipe.current = null;
+    if (!s) return;
+    const dx = e.clientX - s.x;
+    const dy = e.clientY - s.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    setSel((i) => (i + (dx < 0 ? 1 : -1) + COUNTRIES.length) % COUNTRIES.length);
+  };
 
   return (
     <section ref={sectionRef} id="countries" style={{ maxWidth: "1240px", margin: "0 auto", padding: "clamp(56px,7vw,88px) 24px" }}>
@@ -34,10 +50,15 @@ export default function CountryPicker() {
           </div>
         </div>
         <div className="d-spot" style={{ borderRadius: "28px", overflow: "hidden", background: "#fff", border: "1px solid #E3E8F3" }}>
-          <div style={{ position: "relative", aspectRatio: "16 / 10", background: "#DCE6FF", overflow: "hidden" }}>
+          <div className="d-swipe" onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => (swipe.current = null)} style={{ position: "relative", aspectRatio: "16 / 10", background: "#DCE6FF", overflow: "hidden" }}>
             {COUNTRIES.map((c, i) => (i === 0 || i === sel || near) && (
               <Image key={c.name} className={`d-shot${i === sel ? " on" : ""}`} src={c.img} alt={c.alt} width={c.w} height={c.h} sizes="(max-width: 900px) 100vw, 620px" style={{ objectPosition: c.pos }} />
             ))}
+            <div className="d-dots" aria-hidden="true">
+              {COUNTRIES.map((c, i) => (
+                <span key={c.name} className={i === sel ? "on" : undefined} />
+              ))}
+            </div>
           </div>
           <div key={sel} className="d-sw-a" style={{ padding: "clamp(24px,3vw,36px)" }}>
             <h2 style={{ margin: "0", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(26px,2.6vw,34px)", fontWeight: "700", letterSpacing: "-0.02em", lineHeight: "1.1" }}>{cur.title}</h2>
