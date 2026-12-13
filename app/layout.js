@@ -1,4 +1,22 @@
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+
+// Display face. Variable font with its optical-size axis, as the reference loads it
+// (opsz 12..96). The reference uses weights 600 to 800 of the weight axis.
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
+  variable: "--font-bricolage",
+});
+
+// Text face.
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-instrument",
+});
 
 // Redacto consent / cookie script, loaded on every page.
 const REDACTO_SCRIPT_SRC =
@@ -46,29 +64,33 @@ export default function RootLayout({ children }) {
     // theme variables onto <html> and adds redacto-icon--* classes to <body>.
     // suppressHydrationWarning tells React to accept those attribute
     // differences on these two elements only, not on their children.
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${instrument.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="true"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap"
-          rel="stylesheet"
-        />
+        {/* The design stylesheet is a static file on purpose: see the note at its top. */}
+        {/* eslint-disable-next-line @next/next/no-css-tags -- must bypass the CSS build */}
+        <link rel="stylesheet" href="/design.css" />
         <link rel="preconnect" href="https://cdn.redacto.tech" />
         <script async src={REDACTO_SCRIPT_SRC} />
         <link rel="icon" href="/favicon.ico" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body
-        className="antialiased"
-        style={{ fontFamily: "'Varela Round', sans-serif" }}
-        suppressHydrationWarning
-      >
-        {children}
+      <body suppressHydrationWarning>
+        <div
+          className="d-root"
+          id="top"
+          style={{
+            fontFamily:
+              "var(--font-instrument), system-ui, -apple-system, 'Segoe UI', sans-serif",
+            color: "#0B1640",
+            background: "#fff",
+            WebkitFontSmoothing: "antialiased",
+          }}
+        >
+          {children}
+        </div>
       </body>
     </html>
   );
