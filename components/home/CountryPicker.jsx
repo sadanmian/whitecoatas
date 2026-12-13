@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import Button from "@/components/site/Button";
 import { COUNTRIES } from "@/lib/content/countries";
@@ -19,6 +20,33 @@ export default function CountryPicker() {
   // so a phone does not download six photos on page load.
   const sectionRef = useRef(null);
   const near = useNear(sectionRef, "200px 0px");
+  // Opening the Fergana page from the Uzbekistan card: where the browser has view
+  // transitions, the card's photo grows into the "Campus front" print on the Fergana hero
+  // (.d-vt-fergana). Otherwise, or with reduced motion, the link navigates as usual.
+  const router = useRouter();
+  const openFergana = (e) => {
+    const href = e.currentTarget.getAttribute("href");
+    if (!document.startViewTransition || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault();
+    const photo = sectionRef.current?.querySelector(".d-shot.on");
+    if (photo) photo.style.viewTransitionName = "d-fergana";
+    document.documentElement.classList.add("d-vt");
+    const t = document.startViewTransition(
+      () =>
+        new Promise((resolve) => {
+          router.push(href);
+          // Rendering is paused during the update, so poll with timers, not frames.
+          const start = Date.now();
+          const check = () => (document.querySelector(".d-vt-fergana") || Date.now() - start > 4000 ? resolve() : setTimeout(check, 25));
+          check();
+        }),
+    );
+    t.finished.finally(() => {
+      if (photo) photo.style.viewTransitionName = "";
+      if (!document.querySelector(".d-vt-fergana")) document.documentElement.classList.remove("d-vt");
+    });
+  };
   // On a touch screen, swiping the photo left or right moves to the next or previous
   // country. Mostly-vertical moves are left to the page scroll (touch-action: pan-y).
   const swipe = useRef(null);
@@ -74,7 +102,7 @@ export default function CountryPicker() {
               Get the {cur.name} fee sheets
             </Button>
             {cur.page && (
-              <Link href="/universities/fergana-medical-institute" style={{ margin: "22px 0 0 18px", display: "inline-flex", alignItems: "center", minHeight: "52px", fontSize: "16px", fontWeight: "600", textUnderlineOffset: "5px" }}>
+              <Link href="/universities/fergana-medical-institute" onClick={openFergana} style={{ margin: "22px 0 0 18px", display: "inline-flex", alignItems: "center", minHeight: "52px", fontSize: "16px", fontWeight: "600", textUnderlineOffset: "5px" }}>
                 See the full Fergana page
               </Link>
             )}

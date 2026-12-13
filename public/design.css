@@ -449,3 +449,15 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
 .d-dots span{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.55);transition:width .25s,background .25s}
 .d-dots span.on{width:18px;background:#fff}
 @media (hover:none){.d-dots{display:flex}}
+
+/* Home to Fergana: the Uzbekistan photo grows into the Fergana "Campus front" print
+   (view transition started in CountryPicker.jsx). After arriving that way the print skips
+   its deal-in, since the photo has already flown into place. */
+.d-vt-fergana{view-transition-name:d-fergana}
+html.d-vt .d-vt-fergana{animation:none}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+html.d-vt .d-collage .d-vt-fergana{animation:d-drift linear both;animation-timeline:--d-col;animation-range:exit 0% exit 100%}
+}}
+::view-transition-group(d-fergana){animation-duration:.7s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(d-fergana),::view-transition-new(d-fergana){height:100%;object-fit:cover;animation-duration:.7s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
