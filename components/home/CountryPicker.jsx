@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Button from "@/components/site/Button";
 import { COUNTRIES } from "@/lib/content/countries";
 import { countryMessage, waLink } from "@/lib/whatsapp";
+import useNear from "@/lib/useNear";
 
 // #countries. Six names on the left; all six photos are stacked and cross-fade (.d-shot).
 // The reference re-runs the fact animation by alternating two identical keyframe names
@@ -13,9 +14,13 @@ import { countryMessage, waLink } from "@/lib/whatsapp";
 export default function CountryPicker() {
   const [sel, setSel] = useState(0);
   const cur = COUNTRIES[sel];
+  // The first photo renders straight away; the other five mount once the section is near,
+  // so a phone does not download six photos on page load.
+  const sectionRef = useRef(null);
+  const near = useNear(sectionRef, "200px 0px");
 
   return (
-    <section id="countries" style={{ maxWidth: "1240px", margin: "0 auto", padding: "clamp(56px,7vw,88px) 24px" }}>
+    <section ref={sectionRef} id="countries" style={{ maxWidth: "1240px", margin: "0 auto", padding: "clamp(56px,7vw,88px) 24px" }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(420px,100%), 1fr))", gap: "clamp(32px,5vw,72px)", alignItems: "center" }}>
         <div>
           <p style={{ margin: "0 0 20px", maxWidth: "420px", fontSize: "18px", lineHeight: "1.5", color: "#3B4775" }}>Six countries where we place students. Pick one.</p>
@@ -29,7 +34,7 @@ export default function CountryPicker() {
         </div>
         <div style={{ borderRadius: "28px", overflow: "hidden", background: "#fff", border: "1px solid #E3E8F3" }}>
           <div style={{ position: "relative", aspectRatio: "16 / 10", background: "#DCE6FF", overflow: "hidden" }}>
-            {COUNTRIES.map((c, i) => (
+            {COUNTRIES.map((c, i) => (i === 0 || i === sel || near) && (
               <Image key={c.name} className={`d-shot${i === sel ? " on" : ""}`} src={c.img} alt={c.alt} width={c.w} height={c.h} sizes="(max-width: 900px) 100vw, 620px" style={{ objectPosition: c.pos }} />
             ))}
           </div>
