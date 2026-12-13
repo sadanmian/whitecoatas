@@ -7,6 +7,7 @@ import { useEffect } from "react";
 //   .d-print   the photo inside a print tilts in 3D toward the pointer (--rx/--ry on .d-frame)
 //   .d-spot    a soft light follows the pointer across a card (--mx/--my)
 //   .d-mag     a main button leans a few pixels toward the pointer (translate)
+//   .d-tex     the royal panels' dots swell and brighten around the pointer (--tx/--ty)
 // Only for a fine pointer that can hover, and never with reduced motion set.
 
 const TILT = 9; // degrees at the print's edge
@@ -23,6 +24,9 @@ function reset(el, kind) {
     }
   } else if (kind === "mag") {
     el.style.removeProperty("translate");
+  } else if (kind === "tex") {
+    el.style.removeProperty("--tx");
+    el.style.removeProperty("--ty");
   }
 }
 
@@ -32,7 +36,7 @@ export default function MicroInteractions() {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!fine.matches || calm.matches) return;
 
-    const active = { print: null, mag: null };
+    const active = { print: null, mag: null, tex: null };
     let frame = 0;
     let last = null;
 
@@ -63,6 +67,15 @@ export default function MicroInteractions() {
         spot.style.setProperty("--my", `${Math.round(e.clientY - r.top)}px`);
       }
 
+      const tex = t && t.closest(".d-tex");
+      if (active.tex && active.tex !== tex) reset(active.tex, "tex");
+      active.tex = tex;
+      if (tex) {
+        const r = tex.getBoundingClientRect();
+        tex.style.setProperty("--tx", `${Math.round(e.clientX - r.left)}px`);
+        tex.style.setProperty("--ty", `${Math.round(e.clientY - r.top)}px`);
+      }
+
       const mag = t && t.closest(".d-mag");
       if (active.mag && active.mag !== mag) reset(active.mag, "mag");
       active.mag = mag;
@@ -81,7 +94,8 @@ export default function MicroInteractions() {
     const onLeave = () => {
       reset(active.print, "print");
       reset(active.mag, "mag");
-      active.print = active.mag = null;
+      reset(active.tex, "tex");
+      active.print = active.mag = active.tex = null;
     };
 
     document.addEventListener("pointermove", onMove, { passive: true });

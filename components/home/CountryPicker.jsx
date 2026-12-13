@@ -7,6 +7,7 @@ import Button from "@/components/site/Button";
 import { COUNTRIES } from "@/lib/content/countries";
 import { countryMessage, waLink } from "@/lib/whatsapp";
 import useNear from "@/lib/useNear";
+import RoutesBand from "./RoutesBand";
 
 // #countries. Six names on the left; all six photos are stacked and cross-fade (.d-shot).
 // The reference re-runs the fact animation by alternating two identical keyframe names
@@ -21,10 +22,10 @@ export default function CountryPicker() {
 
   return (
     <section ref={sectionRef} id="countries" style={{ maxWidth: "1240px", margin: "0 auto", padding: "clamp(56px,7vw,88px) 24px" }}>
+      <RoutesBand selected={sel} onPick={setSel} />
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(420px,100%), 1fr))", gap: "clamp(32px,5vw,72px)", alignItems: "center" }}>
         <div>
-          <p style={{ margin: "0 0 20px", maxWidth: "420px", fontSize: "18px", lineHeight: "1.5", color: "#3B4775" }}>Six countries where we place students. Pick one.</p>
-          <div role="group" aria-label="Country" style={{ display: "flex", flexDirection: "column" }}>
+          <div role="group" aria-label="Six countries where we place students. Pick one." style={{ display: "flex", flexDirection: "column" }}>
             {COUNTRIES.map((c, i) => (
               <button key={c.name} type="button" className={`d-cty${i === sel ? " on" : ""}`} aria-pressed={i === sel} onClick={() => setSel(i)}>
                 {c.name}

@@ -351,10 +351,12 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
    Static state first: texture, highlighter and route are fully drawn without motion.
    Pointer effects are driven by components/site/MicroInteractions.jsx. ---- */
 
-/* 1. Texture on royal panels: a dot grid and a fine grain. */
+/* 1. Reactive dots on royal panels (owner's pick "D", 13 Dec 2026): faint dots everywhere,
+   bright dots only around the pointer (--tx/--ty from MicroInteractions.jsx). */
 .d-tex{position:relative;isolation:isolate}
-.d-tex::before{content:"";position:absolute;inset:-48px 0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.15) 1.2px,transparent 1.7px);background-size:22px 22px}
-.d-tex::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/grain.svg);opacity:.13}
+.d-tex::before,.d-tex::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-size:22px 22px}
+.d-tex::before{background-image:radial-gradient(rgba(255,255,255,.14) 1.1px,transparent 1.6px)}
+.d-tex::after{background-image:radial-gradient(#fff 2.6px,transparent 3.2px);-webkit-mask-image:radial-gradient(220px circle at var(--tx,-999px) var(--ty,-999px),#000,transparent 72%);mask-image:radial-gradient(220px circle at var(--tx,-999px) var(--ty,-999px),#000,transparent 72%)}
 
 /* 2. Highlighter under a few heading words. */
 .d-hl{background:linear-gradient(#FF5B3A,#FF5B3A) 0 94%/100% .24em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -372,15 +374,25 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
 /* 5. Main buttons lean toward the pointer (translate set from script). */
 .d-btn.d-mag{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,translate .45s cubic-bezier(.16,1,.3,1)}
 
+/* Flight routes over the country picker (owner's pick "B", 13 Dec 2026). Arcs are fully
+   drawn without motion; with it they draw in as the band scrolls up. */
+.d-routes{view-timeline:--d-routes block;aspect-ratio:1200/420}
+@media (max-width:640px){.d-routes{aspect-ratio:4/3}}
+.d-route{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke .3s,stroke-width .3s}
+.d-route-pin{position:absolute;transform:translate(-50%,-150%);display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(11,22,64,.28);color:#fff;font:600 14px var(--font-instrument),system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+.d-route-pin:hover,.d-route-pin.on{background:#FF5B3A;border-color:#FF5B3A;color:#0B1640}
+.d-route-pin:hover{transform:translate(-50%,-165%)}
+@media (max-width:640px){.d-route-pin{display:none}}
+
 /* 6. The route on the office map. */
 .d-route-draw{stroke-dasharray:1;stroke-dashoffset:0}
 
 @media (prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
-.d-tex::before{animation:d-texdots linear both;animation-timeline:view()}
-@keyframes d-texdots{from{transform:translateY(32px)}to{transform:translateY(-32px)}}
-.d-tex::after{animation:d-texgrain linear both;animation-timeline:view()}
-@keyframes d-texgrain{to{background-position:0 -220px}}
+.d-tex::before,.d-tex::after{animation:d-texslide linear both;animation-timeline:view()}
+@keyframes d-texslide{from{background-position:0 28px}to{background-position:0 -28px}}
+.d-route{animation:d-route-arc linear both;animation-timeline:--d-routes}
+@keyframes d-route-arc{from{stroke-dashoffset:1}}
 .d-hl{animation:d-hl linear both;animation-timeline:view();animation-range:entry 70% cover 45%}
 @keyframes d-hl{from{background-size:0% .24em}}
 /* The route path sits in an SVG mask, which has no box of its own, so it reads the map's timeline. */
