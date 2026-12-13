@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -59,7 +62,19 @@ export const viewport = {
   themeColor: "#1B4DBE",
 };
 
+// Content hash of public/design.css, added to its URL so a browser never keeps an old copy
+// after the file changes. Read at render time (build time for these static pages).
+function designCssVersion() {
+  try {
+    const css = readFileSync(path.join(process.cwd(), "public", "design.css"));
+    return createHash("sha256").update(css).digest("hex").slice(0, 10);
+  } catch {
+    return "1";
+  }
+}
+
 export default function RootLayout({ children }) {
+  const cssVersion = designCssVersion();
   return (
     // The Redacto script can run before React hydrates. It writes its --cc-*
     // theme variables onto <html> and adds redacto-icon--* classes to <body>.
@@ -73,7 +88,7 @@ export default function RootLayout({ children }) {
       <head>
         {/* The design stylesheet is a static file on purpose: see the note at its top. */}
         {/* eslint-disable-next-line @next/next/no-css-tags -- must bypass the CSS build */}
-        <link rel="stylesheet" href="/design.css" />
+        <link rel="stylesheet" href={`/design.css?v=${cssVersion}`} />
         <link rel="preconnect" href="https://cdn.redacto.tech" />
         <script async src={REDACTO_SCRIPT_SRC} />
         <link rel="icon" href="/favicon.ico" />
