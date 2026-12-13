@@ -340,3 +340,9 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
 .d-foot a.d-foot-top{transition:background .25s,border-color .25s}
 .d-foot a.d-foot-top:hover{background:#fff;border-color:#fff;color:#1B4DBE;text-decoration:none}
 .d-foot :focus-visible{outline-color:#fff}
+.d-foot-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.95fr);gap:36px 44px}
+.d-foot-h{margin:0 0 14px;font-size:14px;font-weight:600;color:#fff;opacity:.72}
+@media (max-width:1024px){.d-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.d-foot-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
+.d-foot-links{display:flex;flex-direction:column}
+@media (max-width:600px){.d-foot-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}}

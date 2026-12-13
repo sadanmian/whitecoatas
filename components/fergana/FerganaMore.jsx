@@ -1,12 +1,9 @@
-import Button from "@/components/site/Button";
 import {
   FERGANA_CAREERS,
   FERGANA_DOCUMENTS,
   FERGANA_ELIGIBILITY,
   FERGANA_FACILITIES,
 } from "@/lib/content/fergana";
-import { PHONE_SHORT, PHONE_TEL } from "@/lib/content/site";
-import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
 
 const DISPLAY = "var(--font-bricolage), system-ui, sans-serif";
 const H2 = { margin: "0", fontFamily: DISPLAY, fontSize: "clamp(38px,4.6vw,64px)", fontWeight: "800", letterSpacing: "-0.035em", lineHeight: "0.98" };
@@ -26,8 +23,9 @@ function ListCard({ title, items }) {
   );
 }
 
-// "On campus" chips, "Who can apply" and "Documents to bring", "After the degree", and the
-// royal call-to-action panel.
+// "On campus" chips, "Who can apply" and "Documents to bring", and "After the degree".
+// The page's royal call to action ("Admissions open for 2026-27.") lives in the footer
+// panel, so the page ends on one royal panel instead of two.
 export default function FerganaMore() {
   return (
     <>
@@ -61,20 +59,6 @@ export default function FerganaMore() {
         </div>
       </section>
 
-      <section id="contact" style={{ padding: "0 clamp(8px,1.2vw,16px) clamp(8px,1.2vw,16px)" }}>
-        <div style={{ borderRadius: "clamp(20px,2.4vw,32px)", background: "#1B4DBE", color: "#fff" }}>
-          <div style={{ maxWidth: "1208px", margin: "0 auto", padding: "clamp(48px,6vw,88px) clamp(20px,3vw,32px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(380px,100%), 1fr))", gap: "32px", alignItems: "end" }}>
-            <div>
-              <h2 style={{ margin: "0", fontFamily: DISPLAY, fontSize: "clamp(42px,5.4vw,72px)", fontWeight: "800", letterSpacing: "-0.035em", lineHeight: "0.98" }}>Admissions open for 2026-27.</h2>
-              <p style={{ margin: "20px 0 0", maxWidth: "460px", fontSize: "19px", lineHeight: "1.5", color: "#DCE6FF" }}>Send your NEET score. We reply with the Fergana fee sheet and the next steps.</p>
-            </div>
-            <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-              <Button href={waLink(WA_MESSAGES.fergana)} external arrow style={{ minHeight: "56px", padding: "0 28px", fontSize: "18px" }}>Ask about Fergana</Button>
-              <a className="d-btn" href={PHONE_TEL} style={{ display: "inline-flex", alignItems: "center", minHeight: "56px", padding: "0 26px", borderRadius: "999px", border: "1.5px solid rgba(255,255,255,.7)", color: "#fff", fontWeight: "600", fontSize: "18px", textDecoration: "none", fontVariantNumeric: "tabular-nums" }}>Call {PHONE_SHORT}</a>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
