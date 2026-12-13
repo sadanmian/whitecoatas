@@ -46,7 +46,7 @@ export default function Home() {
       <Office />
       <Faq />
       <Contact />
-      <SiteFooter credit={PHOTO_CREDIT} />
+      <SiteFooter credit={PHOTO_CREDIT} cta={false} />
       <WhatsAppFab />
     </>
   );

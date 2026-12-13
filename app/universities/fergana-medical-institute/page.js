@@ -21,7 +21,7 @@ export default function FerganaMedicalInstitutePage() {
       <FerganaDetails />
       <CampusReel />
       <FerganaMore />
-      <SiteFooter credit="Photographs: Fergana Medical Institute of Public Health." />
+      <SiteFooter credit="Photographs: Fergana Medical Institute of Public Health." cta={false} />
       <WhatsAppFab />
     </>
   );

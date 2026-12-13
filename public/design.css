@@ -332,3 +332,11 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
 }
 @keyframes n-board{from{transform:rotate(-14deg);opacity:0}}
 @keyframes n-board-l{from{transform:rotate(14deg);opacity:0}}
+
+/* ---- Royal footer panel (owner's choice, 13 Dec 2026). Link colours live here, not inline,
+   so the hover state can win; the two buttons keep their inline colours. ---- */
+.d-foot a:not(.d-foot-btn){color:#fff;text-decoration:none;transition:color .2s}
+.d-foot a:not(.d-foot-btn):hover{color:#DCE6FF;text-decoration:underline;text-underline-offset:4px}
+.d-foot a.d-foot-top{transition:background .25s,border-color .25s}
+.d-foot a.d-foot-top:hover{background:#fff;border-color:#fff;color:#1B4DBE;text-decoration:none}
+.d-foot :focus-visible{outline-color:#fff}
