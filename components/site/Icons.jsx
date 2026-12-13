@@ -1,5 +1,7 @@
 import {
   ArrowUpIcon as PhArrowUp,
+  CheckIcon as PhCheck,
+  CopySimpleIcon as PhCopy,
   ClockIcon as PhClock,
   EnvelopeSimpleIcon as PhEnvelope,
   MapPinIcon as PhMapPin,
@@ -29,3 +31,5 @@ export const PinIcon = wrap(PhMapPin);
 export const ClockIcon = wrap(PhClock);
 export const ArrowUpIcon = wrap(PhArrowUp);
 export const DirectionsIcon = wrap(PhNavigation);
+export const CopyIcon = wrap(PhCopy);
+export const CheckIcon = wrap(PhCheck);
