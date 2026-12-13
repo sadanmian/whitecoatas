@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "@/components/site/Button";
 import { FEE_FILTERS, RUSSIA_FEES, SHEET_H, SHEET_W } from "@/lib/content/russia-fees";
 import { universityMessage, waLink } from "@/lib/whatsapp";
@@ -14,11 +14,28 @@ export default function FeeList() {
   const [all, setAll] = useState(false);
   const [openRow, setOpenRow] = useState("");
   const [mounted, setMounted] = useState(() => new Set());
+  // Sheet peek: with a mouse, pointing at a closed row shows a small tilted thumbnail of its
+  // printed sheet beside the pointer. The thumbnail follows the pointer through its style,
+  // without re-rendering.
+  const [peek, setPeek] = useState(null);
+  const [canPeek, setCanPeek] = useState(false);
+  const peekRef = useRef(null);
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setCanPeek(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const movePeek = (e) => {
+    if (peekRef.current) peekRef.current.style.translate = `${e.clientX + 28}px ${e.clientY - 70}px`;
+  };
 
   const collapsed = filter === "all" && !all;
   const rows = RUSSIA_FEES.filter((u) => filter === "all" || u.tag === filter).slice(0, collapsed ? 6 : 16);
 
   const toggle = (name) => {
+    setPeek(null);
     if (openRow === name) {
       setOpenRow("");
       return;
@@ -69,7 +86,16 @@ export default function FeeList() {
             const panelId = `fee-${r.sheet.slice(8, -5)}`;
             return (
               <div key={r.name} className={`d-row${on ? " on" : ""}`}>
-                <button type="button" className="d-rowb d-grid" aria-expanded={on} aria-controls={panelId} onClick={() => toggle(r.name)}>
+                <button
+                  type="button"
+                  className="d-rowb d-grid"
+                  aria-expanded={on}
+                  aria-controls={panelId}
+                  onClick={() => toggle(r.name)}
+                  onPointerEnter={canPeek && !on ? (e) => { movePeek(e); setPeek(r); } : undefined}
+                  onPointerMove={canPeek && !on ? movePeek : undefined}
+                  onPointerLeave={canPeek ? () => setPeek(null) : undefined}
+                >
                   <span>
                     <span style={{ display: "block", fontSize: "17px", fontWeight: "600" }}>{r.name}</span>
                     <span style={{ display: "block", fontSize: "14px", color: "#3B4775" }}>{r.city}</span>
@@ -104,6 +130,11 @@ export default function FeeList() {
             );
           })}
         </div>
+        {canPeek && (
+          <div ref={peekRef} className={`d-peek${peek ? " on" : ""}`} aria-hidden="true">
+            {peek && <Image src={peek.sheet} alt="" width={SHEET_W} height={SHEET_H} sizes="140px" />}
+          </div>
+        )}
         {collapsed && (
           <div style={{ marginTop: "22px", display: "flex", justifyContent: "center" }}>
             <button type="button" className="d-chip" onClick={() => setAll(true)}>Show all sixteen</button>
