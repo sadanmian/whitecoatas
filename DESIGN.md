@@ -15,6 +15,9 @@ It must never look generated. That means:
 
 - No invented proof: no made-up student counts, ratings, testimonials, logos or awards.
 - No icon in front of every line, no badge or eyebrow label above headings, no emoji.
+- Icons come from Phosphor (`@phosphor-icons/react`, "bold" weight, through `components/site/Icons.jsx`),
+  chosen by the owner on 2026-12-13. Use one only where it says what will happen: call, WhatsApp,
+  email, map or directions, hours. Never on headings, fee rows, FAQ, commitments or the facts strip.
 - No gradient backgrounds, gradient text, glass cards or coloured side-borders on cards.
 - No stock photos. Use only the photographs in `public/photos`, `public/images/fmiph` and the fee
   sheets in `public/russia`.
@@ -127,7 +130,11 @@ Cards on the page use a 1px `line` border and no shadow.
 - **Payment card:** 28px radius card that sticks under the header so the cards stack as you scroll.
 - **Accordion:** plus icon that rotates 45 degrees; the answer opens with `grid-template-rows`.
 - **Input:** 52px tall, `line-strong` border, royal border and a soft royal ring on focus.
-- **Floating WhatsApp button:** coral circle bottom right that widens to show its label on hover.
+- **Floating WhatsApp button:** removed on 2026-12-13 at the owner's request; the sticky header's
+  "WhatsApp us" pill (with the WhatsApp icon) is always in view.
+- **Footer:** an inset royal panel like the hero (owner's choice, 2026-12-13): optional headline row
+  with WhatsApp and call buttons, then four labelled columns (brand, Visit us, Talk to us, Explore),
+  then the credit line and "Back to top".
 
 ## 7. Motion
 

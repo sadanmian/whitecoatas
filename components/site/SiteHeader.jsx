@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { NAV, navHref, PHONE_TEL, PHONE_SHORT } from "@/lib/content/site";
 import { waLink } from "@/lib/whatsapp";
+import { PhoneIcon, WhatsAppIcon } from "./Icons";
 
 // Sticky header (.d-head). On the homepage the nav links are in-page anchors; elsewhere
 // they point at "/#...". Below 820px the links are hidden by the reference CSS, so a menu
@@ -63,7 +64,7 @@ export default function SiteHeader({ onHome = false }) {
           <span aria-hidden="true" />
           <span aria-hidden="true" />
         </button>
-        <a className="d-btn d-head-wa" href={waLink()} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 20px", borderRadius: "999px", background: "#FF5B3A", color: "#0B1640", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>WhatsApp us</a>
+        <a className="d-btn d-head-wa" href={waLink()} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 20px 0 16px", borderRadius: "999px", background: "#FF5B3A", color: "#0B1640", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}><WhatsAppIcon size={18} />WhatsApp us</a>
       </div>
       {/* Always rendered so it can animate open and shut; inert and hidden from AT when shut. */}
       <div id="d-menu" className={`d-menu${open ? " on" : ""}`} inert={!open} aria-hidden={!open}>
@@ -73,7 +74,7 @@ export default function SiteHeader({ onHome = false }) {
               {n.label}
             </a>
           ))}
-          <a className="d-out" href={PHONE_TEL} onClick={close} style={{ marginTop: "20px", display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 24px", borderRadius: "999px", border: "1.5px solid #0B1640", fontWeight: "600", fontSize: "17px", textDecoration: "none", fontVariantNumeric: "tabular-nums" }}>Call {PHONE_SHORT}</a>
+          <a className="d-out" href={PHONE_TEL} onClick={close} style={{ marginTop: "20px", display: "inline-flex", alignItems: "center", minHeight: "54px", padding: "0 24px", borderRadius: "999px", border: "1.5px solid #0B1640", fontWeight: "600", fontSize: "17px", textDecoration: "none", fontVariantNumeric: "tabular-nums", gap: "10px" }}><PhoneIcon size={18} />Call {PHONE_SHORT}</a>
         </nav>
       </div>
     </header>

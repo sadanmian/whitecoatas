@@ -1,35 +1,31 @@
-// The site's small icon set, drawn to match its arrows: 24px grid, round 1.9px stroke,
-// currentColor unless a colour is passed. Used only where an icon says what will happen
-// (open WhatsApp, call, email, map), never in front of every line.
+import {
+  ArrowUpIcon as PhArrowUp,
+  ClockIcon as PhClock,
+  EnvelopeSimpleIcon as PhEnvelope,
+  MapPinIcon as PhMapPin,
+  NavigationArrowIcon as PhNavigation,
+  PhoneIcon as PhPhone,
+  WhatsappLogoIcon as PhWhatsapp,
+} from "@phosphor-icons/react/dist/ssr";
 
-function Svg({ size = 20, color = "currentColor", strokeWidth = 1.9, style, children }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none", ...style }}>
-      {children}
-    </svg>
-  );
+// The site's icons, from Phosphor (MIT; chosen by the owner on 13 Dec 2026 over Lucide,
+// Tabler and Iconoir, see the "Icon libraries compared" board). Phosphor's "bold" weight
+// draws a stroke of about 1.9px at 20px, the same weight as the site's own arrows.
+// The /dist/ssr build has no React context, so these work in server and client components.
+// Use them only where an icon says what will happen (call, WhatsApp, email, map, hours),
+// never in front of every line.
+
+function wrap(Icon) {
+  function SiteIcon({ size = 20, color = "currentColor", style }) {
+    return <Icon size={size} color={color} weight="bold" aria-hidden="true" focusable="false" style={{ flex: "none", display: "block", ...style }} />;
+  }
+  return SiteIcon;
 }
 
-export const PhoneIcon = (p) => (
-  <Svg {...p}><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></Svg>
-);
-
-export const WhatsAppIcon = (p) => (
-  <Svg {...p}><path d="M20.5 11.6a8.4 8.4 0 0 1-12.5 7.3L3.5 20.4l1.5-4.4a8.4 8.4 0 1 1 15.5-4.4z" /><path d="M9 9.2c0 3 2.6 5.6 5.6 5.6" /></Svg>
-);
-
-export const MailIcon = (p) => (
-  <Svg {...p}><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M3.5 6.5l8.5 6 8.5-6" /></Svg>
-);
-
-export const PinIcon = (p) => (
-  <Svg {...p}><path d="M12 21c-4-4.6-6.5-8-6.5-11a6.5 6.5 0 0 1 13 0c0 3-2.5 6.4-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></Svg>
-);
-
-export const ClockIcon = (p) => (
-  <Svg {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></Svg>
-);
-
-export const ArrowUpIcon = (p) => (
-  <Svg strokeWidth={2.2} {...p}><path d="M12 19V5M6 11l6-6 6 6" /></Svg>
-);
+export const PhoneIcon = wrap(PhPhone);
+export const WhatsAppIcon = wrap(PhWhatsapp);
+export const MailIcon = wrap(PhEnvelope);
+export const PinIcon = wrap(PhMapPin);
+export const ClockIcon = wrap(PhClock);
+export const ArrowUpIcon = wrap(PhArrowUp);
+export const DirectionsIcon = wrap(PhNavigation);

@@ -5,6 +5,7 @@ import ArrowSwap, { Check } from "@/components/site/ArrowSwap";
 import { COUNTRY_OPTIONS } from "@/lib/content/countries";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_DISPLAY } from "@/lib/content/site";
 import { callbackMessage, waLink } from "@/lib/whatsapp";
+import { MailIcon, PinIcon, WhatsAppIcon } from "@/components/site/Icons";
 
 // #contact (tint). The call-back form has no backend: submitting opens WhatsApp with the
 // details typed in (PLAN.md section 6.3).
@@ -53,9 +54,9 @@ export default function Contact() {
           <p style={{ margin: "20px 0 0", maxWidth: "460px", fontSize: "18px", lineHeight: "1.55", color: "#3B4775" }}>We reply with a shortlist and the fee sheet for each university on it.</p>
           <a href={PHONE_TEL} style={{ display: "inline-block", marginTop: "28px", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(30px,3.4vw,44px)", fontWeight: "700", letterSpacing: "-0.02em", color: "#1B4DBE", textDecoration: "none", fontVariantNumeric: "tabular-nums" }}>{PHONE_DISPLAY}</a>
           <div style={{ marginTop: "16px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "16px", lineHeight: "1.5", color: "#3B4775" }}>
-            <a href={waLink()} target="_blank" rel="noopener" style={{ fontVariantNumeric: "tabular-nums" }}>WhatsApp {WHATSAPP_DISPLAY}</a>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <span>Pinnacle Tower, Plot No. 8, Sector 142, Noida 201304. Monday to Saturday, 11 AM to 6 PM.</span>
+            <a href={waLink()} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: "10px", alignSelf: "flex-start", fontVariantNumeric: "tabular-nums" }}><WhatsAppIcon size={18} color="#1B4DBE" />WhatsApp {WHATSAPP_DISPLAY}</a>
+            <a href={`mailto:${EMAIL}`} style={{ display: "inline-flex", alignItems: "center", gap: "10px", alignSelf: "flex-start" }}><MailIcon size={18} color="#1B4DBE" />{EMAIL}</a>
+            <span style={{ display: "flex", gap: "10px" }}><PinIcon size={18} color="#1B4DBE" style={{ marginTop: "3px" }} />Pinnacle Tower, Plot No. 8, Sector 142, Noida 201304. Monday to Saturday, 11 AM to 6 PM.</span>
           </div>
         </div>
         <form onSubmit={send} noValidate style={{ padding: "clamp(24px,3vw,40px)", background: "#fff", border: "1px solid #E3E8F3", borderRadius: "28px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px,100%), 1fr))", gap: "18px 20px" }}>

@@ -3,6 +3,7 @@ import Button from "@/components/site/Button";
 import PhotoPrint from "@/components/site/PhotoPrint";
 import OfficeMap from "./OfficeMap";
 import OpenStatus from "./OpenStatus";
+import { PhoneIcon, PinIcon } from "@/components/site/Icons";
 import { ADDRESS, MAPS_DIRECTIONS_URL, PHONE_TEL, PHONE_SHORT } from "@/lib/content/site";
 
 // #office (tint): large office photo that moves inside its frame (.d-plx) with the second
@@ -24,8 +25,8 @@ export default function Office() {
             <p style={{ margin: "28px 0 0", maxWidth: "420px", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.01em", lineHeight: "1.3" }}>{ADDRESS}</p>
             <OpenStatus />
             <div style={{ marginTop: "26px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
-              <Button href={MAPS_DIRECTIONS_URL} external arrow style={{ minHeight: "54px", padding: "0 26px", fontSize: "17px" }}>Get directions</Button>
-              <Button href={PHONE_TEL} variant="outline" style={{ minHeight: "54px", padding: "0 24px", fontSize: "17px", fontVariantNumeric: "tabular-nums" }}>Call {PHONE_SHORT}</Button>
+              <Button href={MAPS_DIRECTIONS_URL} external arrow style={{ minHeight: "54px", padding: "0 26px", fontSize: "17px" }}><PinIcon size={18} />Get directions</Button>
+              <Button href={PHONE_TEL} variant="outline" style={{ gap: "10px", minHeight: "54px", padding: "0 24px", fontSize: "17px", fontVariantNumeric: "tabular-nums" }}><PhoneIcon size={18} />Call {PHONE_SHORT}</Button>
             </div>
           </div>
         </div>
