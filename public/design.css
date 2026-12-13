@@ -172,21 +172,25 @@ a{color:#1B4DBE}a:hover{color:#0B1640}
 .d-stage{view-timeline:--d-stack block}
 .d-pay{transform-origin:50% 0;animation:d-sink linear both;animation-timeline:--d-stack}
 @keyframes d-sink{to{scale:.95;filter:brightness(.93)} }
-.d-pay:nth-child(1){animation-range:cover 31% cover 43%}
-.d-pay:nth-child(2){animation-range:cover 43% cover 55.5%}
-.d-pay:nth-child(3){animation-range:cover 55.5% cover 68%}
-.d-pay:nth-child(4){animation-range:cover 66% cover 76%}
+/* PLAN.md section 8.2: the payment ranges below were tuned by eye for a 720 to 800px tall
+   viewport and ran ahead of the cards on taller screens (about one step ahead at 1100px).
+   Each reference percentage p is kept and shifted by (1 - p) * (100vh - 760px), so the
+   timing equals the reference at 760px and stays tied to where the cards stick at any height. */
+.d-pay:nth-child(1){animation-range:cover calc(31% + 0.69 * (100vh - 760px)) cover calc(43% + 0.57 * (100vh - 760px))}
+.d-pay:nth-child(2){animation-range:cover calc(43% + 0.57 * (100vh - 760px)) cover calc(55.5% + 0.445 * (100vh - 760px))}
+.d-pay:nth-child(3){animation-range:cover calc(55.5% + 0.445 * (100vh - 760px)) cover calc(68% + 0.32 * (100vh - 760px))}
+.d-pay:nth-child(4){animation-range:cover calc(66% + 0.34 * (100vh - 760px)) cover calc(76% + 0.24 * (100vh - 760px))}
 .d-pay:nth-child(5){animation:none}
 .d-spy li{animation:d-spy linear both;animation-timeline:--d-stack}
 .d-spy i{animation:d-spyi linear both;animation-timeline:--d-stack}
 @keyframes d-spy{0%,100%{color:#7C89B4} 10%,90%{color:#0B1640} }
 @keyframes d-spyi{0%,100%{width:0;margin-right:0} 10%,90%{width:18px;margin-right:10px} }
-.d-spy li:nth-child(1),.d-spy li:nth-child(1) i{animation-range:cover 5% cover 36%}
-.d-spy li:nth-child(2),.d-spy li:nth-child(2) i{animation-range:cover 33% cover 48.5%}
-.d-spy li:nth-child(3),.d-spy li:nth-child(3) i{animation-range:cover 45.5% cover 61%}
-.d-spy li:nth-child(4),.d-spy li:nth-child(4) i{animation-range:cover 58% cover 73.5%}
-.d-spy li:nth-child(5){animation-name:d-spy5;animation-range:cover 70.5% cover 73.5%}
-.d-spy li:nth-child(5) i{animation-name:d-spyi5;animation-range:cover 70.5% cover 73.5%}
+.d-spy li:nth-child(1),.d-spy li:nth-child(1) i{animation-range:cover calc(5% + 0.95 * (100vh - 760px)) cover calc(36% + 0.64 * (100vh - 760px))}
+.d-spy li:nth-child(2),.d-spy li:nth-child(2) i{animation-range:cover calc(33% + 0.67 * (100vh - 760px)) cover calc(48.5% + 0.515 * (100vh - 760px))}
+.d-spy li:nth-child(3),.d-spy li:nth-child(3) i{animation-range:cover calc(45.5% + 0.545 * (100vh - 760px)) cover calc(61% + 0.39 * (100vh - 760px))}
+.d-spy li:nth-child(4),.d-spy li:nth-child(4) i{animation-range:cover calc(58% + 0.42 * (100vh - 760px)) cover calc(73.5% + 0.265 * (100vh - 760px))}
+.d-spy li:nth-child(5){animation-name:d-spy5;animation-range:cover calc(70.5% + 0.295 * (100vh - 760px)) cover calc(73.5% + 0.265 * (100vh - 760px))}
+.d-spy li:nth-child(5) i{animation-name:d-spyi5;animation-range:cover calc(70.5% + 0.295 * (100vh - 760px)) cover calc(73.5% + 0.265 * (100vh - 760px))}
 @keyframes d-spy5{from{color:#7C89B4} to{color:#0B1640} }
 @keyframes d-spyi5{from{width:0;margin-right:0} to{width:18px;margin-right:10px} }
 .d-line{animation:d-line linear both;animation-timeline:view();animation-range:entry 10% entry 95%}
