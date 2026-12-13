@@ -461,3 +461,15 @@ html.d-vt .d-collage .d-vt-fergana{animation:d-drift linear both;animation-timel
 ::view-transition-group(d-fergana){animation-duration:.7s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 ::view-transition-old(d-fergana),::view-transition-new(d-fergana){height:100%;object-fit:cover;animation-duration:.7s}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* Fee compare under the fee list (FeeCompare.jsx). */
+.d-cmp{margin-top:40px;padding:clamp(22px,3vw,36px);border-radius:24px;background:#fff;border:1px solid #E3E8F3}
+.d-cmp-cols{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.d-cmp-col{padding:16px;border-radius:18px;background:#F5F7FC;border:1px solid #E3E8F3;transition:border-color .2s,background .2s}
+.d-cmp-col.empty{background:#fff;border-style:dashed}
+.d-cmp-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #E3E8F3;font-size:15px}
+.d-cmp-row dt{color:#3B4775}
+.d-cmp-row dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.d-cmp-sheet{margin-top:10px;min-height:44px;padding:0;border:0;background:none;color:#1B4DBE;font:600 15px 'Instrument Sans',system-ui,sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.d-cmp-sheet:focus-visible{outline:3px solid #FF5B3A;outline-offset:3px;border-radius:4px}
+.d-row{scroll-margin-top:96px}

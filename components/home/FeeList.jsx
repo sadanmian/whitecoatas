@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/site/Button";
+import FeeCompare from "./FeeCompare";
 import { FEE_FILTERS, RUSSIA_FEES, SHEET_H, SHEET_W } from "@/lib/content/russia-fees";
 import { universityMessage, waLink } from "@/lib/whatsapp";
 
@@ -48,6 +49,23 @@ export default function FeeList() {
     // closed state and its tilt-in transition runs as in the reference.
     setMounted((m) => new Set(m).add(name));
     requestAnimationFrame(() => requestAnimationFrame(() => setOpenRow(name)));
+  };
+
+  // "See the printed sheet" in the compare panel: show all sixteen, open that row and
+  // bring it into view.
+  const openSheet = (name) => {
+    setFilter("all");
+    setAll(true);
+    setPeek(null);
+    setMounted((m) => new Set(m).add(name));
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        setOpenRow(name);
+        const u = RUSSIA_FEES.find((x) => x.name === name);
+        const row = u && document.getElementById(`fee-${u.sheet.slice(8, -5)}`)?.parentElement;
+        row?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      }),
+    );
   };
 
   return (
@@ -140,6 +158,7 @@ export default function FeeList() {
             <button type="button" className="d-chip" onClick={() => setAll(true)}>Show all sixteen</button>
           </div>
         )}
+        <FeeCompare onOpenSheet={openSheet} />
         <p style={{ margin: "24px 0 0", maxWidth: "760px", fontSize: "15px", lineHeight: "1.6", color: "#3B4775" }}>Medical insurance, the medical check-up, visa extension, biometrics and translation of documents are paid at actual cost. That amount is printed on each fee sheet.</p>
       </div>
     </section>
