@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ArrowSwap from "@/components/site/ArrowSwap";
-import PhotoPrint from "@/components/site/PhotoPrint";
 import NotFoundMap from "@/components/site/NotFoundMap";
+import NotFoundSign from "@/components/site/NotFoundSign";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
@@ -33,7 +33,12 @@ export default function NotFound() {
               </div>
             </div>
             <div className="d-collage" style={{ position: "relative", width: "100%", maxWidth: "520px", aspectRatio: "1 / 0.92", justifySelf: "center" }}>
-              <PhotoPrint className="d-in1 d-d1 d-p1" style={{ left: "4%", top: "2%", width: "52%", aspectRatio: "4 / 5", transform: "rotate(-5deg)" }} un="5deg" src="/photos/bishkek.webp" width={1800} height={1350} sizes="(max-width: 600px) 52vw, 280px" priority alt="Bishkek under snow-covered mountains" tag="Bishkek is here" tagStyle={{ left: "16px", top: "-15px", transform: "rotate(-3deg)" }} />
+              {/* First print: a drawn signpost in place of the reference's Bishkek photo, at the
+                  owner's request, so both prints say "page not found". */}
+              <div className="d-print d-in1 d-d1 d-p1" style={{ left: "4%", top: "2%", width: "52%", aspectRatio: "4 / 5", transform: "rotate(-5deg)", "--un": "5deg" }}>
+                <div className="d-frame"><NotFoundSign /></div>
+                <span className="d-tag" style={{ left: "16px", top: "-15px", transform: "rotate(-3deg)" }}>Try one of these</span>
+              </div>
               {/* The second print drops in and lands tilted (.n-fall). It holds a drawn 404 map
                   instead of the reference's Tbilisi photo, at the owner's request. */}
               <div className="d-print n-fall" style={{ right: "2%", bottom: "0", width: "50%", aspectRatio: "4 / 5", transform: "rotate(13deg)", "--un": "-13deg" }}>
@@ -44,7 +49,8 @@ export default function NotFound() {
           </div>
         </section>
       </div>
-      <SiteFooter credit="Photographs: Wikimedia Commons." />
+      {/* No photographs on this page any more, so no credit line. */}
+      <SiteFooter />
     </>
   );
 }

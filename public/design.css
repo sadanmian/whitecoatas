@@ -320,3 +320,12 @@ a{color:#1B4DBE}a:hover{color:#0B1640}
 }
 @keyframes n-route{from{stroke-dashoffset:1}}
 @keyframes n-pin{from{transform:translateY(-60px) scale(.6);opacity:0}}
+/* The 404 signpost's boards swing onto the post one after another once the print is dealt in. */
+.n-board{transform-box:view-box;transform-origin:200px 120px}
+@media (prefers-reduced-motion:no-preference){
+.n-b1{animation:n-board .8s cubic-bezier(.34,1.56,.64,1) .9s backwards}
+.n-b2{animation:n-board-l .8s cubic-bezier(.34,1.56,.64,1) 1.05s backwards}
+.n-b3{animation:n-board .8s cubic-bezier(.34,1.56,.64,1) 1.2s backwards}
+}
+@keyframes n-board{from{transform:rotate(-14deg);opacity:0}}
+@keyframes n-board-l{from{transform:rotate(14deg);opacity:0}}
