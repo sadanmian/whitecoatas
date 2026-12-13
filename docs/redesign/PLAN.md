@@ -49,10 +49,12 @@ tool, compare against these as you build. Artboards A, B and C are rejected dire
 - Package manager: `pnpm`. Dev server: `pnpm dev --port 3002`. Ports 3000 and 3001 belong to the
   owner's other projects, so do not use or stop them.
 - Never run `pnpm build` while the dev server is running: both write to `.next`.
-- Work on the existing branch `feat/redesign-student-clean` (cut from `staging`). It already has two
-  commits: the hydration fix in `app/layout.js`, and this handoff (`DESIGN.md`, `docs/redesign/`,
-  `public/brand/`, `public/photos/`). If you are on another branch, switch to it before you start.
-- The branch has not been pushed. Push or open a pull request to `staging` only when the owner asks.
+- Start from an up-to-date `staging` and create a new branch for the build, for example
+  `feat/redesign-build`. `staging` already contains everything this plan refers to: the hydration fix
+  in `app/layout.js`, `DESIGN.md`, `docs/redesign/`, `public/brand/` and `public/photos/`.
+- Do not reuse `feat/redesign-student-clean`. That branch carried this handoff and was squash-merged
+  into `staging` as pull request #29.
+- Push or open a pull request to `staging` only when the owner asks.
 - Commit only when the owner asks. When you do, use small commits per step in section 10.
 
 ## 4. How to read the reference files
