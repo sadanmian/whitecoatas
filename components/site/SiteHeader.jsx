@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV, navHref, PHONE_TEL, PHONE_SHORT } from "@/lib/content/site";
 import { waLink } from "@/lib/whatsapp";
 
@@ -11,20 +11,27 @@ import { waLink } from "@/lib/whatsapp";
 // button opens a plain sheet with the same links (PLAN.md section 6.8).
 export default function SiteHeader({ onHome = false }) {
   const [open, setOpen] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => {
       if (e.key === "Escape") setOpen(false);
     };
+    // A tap outside the header (sheet included) closes the menu.
+    const onPointer = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) setOpen(false);
+    };
     const mq = window.matchMedia("(min-width: 821px)");
     const onWide = (e) => {
       if (e.matches) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
     mq.addEventListener("change", onWide);
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
       mq.removeEventListener("change", onWide);
     };
   }, [open]);
@@ -32,7 +39,7 @@ export default function SiteHeader({ onHome = false }) {
   const close = () => setOpen(false);
 
   return (
-    <header className="d-head" style={{ position: "sticky", top: "0", zIndex: "20", background: "rgba(255,255,255,.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderBottom: "1px solid #E3E8F3" }}>
+    <header ref={headerRef} className="d-head" style={{ position: "sticky", top: "0", zIndex: "20", background: "rgba(255,255,255,.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", borderBottom: "1px solid #E3E8F3" }}>
       <div className="d-head-in">
         {/* The owner's full logo (crest and wordmark), as on the live site: 64px wide. */}
         <Link href="/" aria-label="White Coat Abroad Studies, home" style={{ display: "flex", alignItems: "center", flex: "none", minHeight: "44px", textDecoration: "none", color: "#0B1640" }}>
@@ -58,7 +65,8 @@ export default function SiteHeader({ onHome = false }) {
         </button>
         <a className="d-btn d-head-wa" href={waLink()} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 20px", borderRadius: "999px", background: "#FF5B3A", color: "#0B1640", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>WhatsApp us</a>
       </div>
-      <div id="d-menu" className="d-menu" hidden={!open}>
+      {/* Always rendered so it can animate open and shut; inert and hidden from AT when shut. */}
+      <div id="d-menu" className={`d-menu${open ? " on" : ""}`} inert={!open} aria-hidden={!open}>
         <nav aria-label="Main, mobile">
           {NAV.map((n) => (
             <a key={n.id} className="d-menu-link" href={navHref(n.id, onHome)} onClick={close}>
