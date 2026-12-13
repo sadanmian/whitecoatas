@@ -157,6 +157,15 @@ One easing for almost everything: `cubic-bezier(.16, 1, .3, 1)`. The headline st
   year and country cards catch a soft light (`.d-spot`); main buttons lean toward the pointer
   (`.d-mag`, primary buttons only); the office map route draws on scroll. Pointer effects live in
   `components/site/MicroInteractions.jsx` and run only for a fine pointer without reduced motion.
+- **More enhancements (owner's go-ahead, 2026-12-13):** payment amounts and Fergana year totals
+  roll in like an odometer (`components/site/Odometer.jsx`; the server renders the final figure);
+  a closed fee row shows a peek of its printed sheet beside a mouse pointer; a compare panel puts up
+  to three Russian universities side by side with the printed figures only, never added up or
+  converted (`components/home/FeeCompare.jsx`); the call-back form shows the WhatsApp message live
+  in a chat bubble; copy buttons beside the phone number and email (`components/site/CopyButton.jsx`);
+  swipe between countries on touch screens, with dots; the Uzbekistan photo grows into the Fergana
+  hero print through a view transition (`.d-vt-fergana`); royal share cards for links
+  (`lib/ogCard.js`, `opengraph-image.js`).
 
 Rules:
 
