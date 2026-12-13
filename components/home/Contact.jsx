@@ -59,7 +59,7 @@ export default function Contact() {
           </div>
           <div style={{ marginTop: "16px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "16px", lineHeight: "1.5", color: "#3B4775" }}>
             <a href={waLink()} target="_blank" rel="noopener" style={{ display: "inline-flex", alignItems: "center", gap: "10px", alignSelf: "flex-start", fontVariantNumeric: "tabular-nums" }}><WhatsAppIcon size={18} color="#1B4DBE" />WhatsApp {WHATSAPP_DISPLAY}</a>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", alignSelf: "flex-start" }}><a href={`mailto:${EMAIL}`} style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}><MailIcon size={18} color="#1B4DBE" />{EMAIL}</a><CopyButton value={EMAIL} label="Email address" /></span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", alignSelf: "flex-start", maxWidth: "100%" }}><a href={`mailto:${EMAIL}`} style={{ display: "inline-flex", alignItems: "center", gap: "10px", minWidth: "0", overflowWrap: "anywhere" }}><MailIcon size={18} color="#1B4DBE" />{EMAIL}</a><CopyButton value={EMAIL} label="Email address" /></span>
             <span style={{ display: "flex", gap: "10px" }}><PinIcon size={18} color="#1B4DBE" style={{ marginTop: "3px" }} />Pinnacle Tower, Plot No. 8, Sector 142, Noida 201304. Monday to Saturday, 11 AM to 6 PM.</span>
           </div>
         </div>
