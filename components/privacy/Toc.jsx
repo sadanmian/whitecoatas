@@ -4,7 +4,7 @@ import { PRIVACY_SECTIONS } from "@/lib/content/privacy";
 // so with scroll-driven animations the section in view is highlighted (.p-toc / p-lit).
 export default function Toc() {
   return (
-    <nav aria-label="On this page" style={{ flex: "1 1 220px", maxWidth: "280px", position: "sticky", top: "104px" }}>
+    <nav className="p-nav" aria-label="On this page" style={{ flex: "1 1 220px", maxWidth: "280px", position: "sticky", top: "104px" }}>
       <p style={{ margin: "0 0 12px", fontSize: "13px", fontWeight: "600", color: "#3B4775" }}>On this page</p>
       {PRIVACY_SECTIONS.map((s, i) => (
         <a key={s.title} className="p-toc" href={`#p${i + 1}`} style={{ animationTimeline: `--s${i + 1}` }}>
