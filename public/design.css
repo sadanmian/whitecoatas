@@ -499,3 +499,10 @@ html.d-vt .d-collage .d-vt-fergana{animation:d-drift linear both;animation-timel
 .p-decl .rdc-decl .rdc-decl__table tr:first-child td{border-top:0}
 .p-decl .rdc-decl .rdc-decl__table td:first-child{white-space:nowrap;font-weight:600;color:#0B1640}
 .p-decl .rdc-decl .rdc-decl__table td:first-child code{font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#0B1640;background:#EEF3FF;padding:2px 6px;border-radius:6px}
+/* Redacto's floating cookie icon: off. Every page has Cookie settings in the footer (the banner
+   is set to "Footer link only"), but Redacto brings the icon back after a client-side page
+   change, when the footer link is briefly re-rendered. */
+[data-redacto-part="floating-icon"]{display:none !important}
+.p-decl-missing{margin:0;padding:18px 20px;border-radius:18px;background:#F5F7FC;border:1px solid #E3E8F3;font-size:15px;line-height:1.55;color:#2C3766}
+.p-decl-missing button{margin-left:6px;padding:0;border:0;background:none;color:#1B4DBE;font:600 15px var(--font-instrument),system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.p-decl.is-missing{display:none}
