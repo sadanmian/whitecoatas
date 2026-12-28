@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ArrowSwap from "./ArrowSwap";
+import CookieSettingsLink from "./CookieSettingsLink";
 import { ArrowUpIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
 import { BROCHURE_URL, EMAIL, MAPS_DIRECTIONS_URL, PHONE_DISPLAY, PHONE_SHORT, PHONE_TEL, WHATSAPP_DISPLAY } from "@/lib/content/site";
 import { waLink } from "@/lib/whatsapp";
@@ -102,7 +103,7 @@ export default function SiteFooter({ credit, cta }) {
               <div className="d-foot-links" style={{ fontSize: "15px" }}>
                 {EXPLORE.map(([label, href, plain]) =>
                   plain === "cookie" ? (
-                    <a key={label} href={href} data-redacto-preferences="" style={{ display: "flex", alignItems: "center", minHeight: "36px" }}>{label}</a>
+                    <CookieSettingsLink key={label} style={{ display: "flex", alignItems: "center", minHeight: "36px" }}>{label}</CookieSettingsLink>
                   ) : plain ? (
                     <a key={label} href={href} style={{ display: "flex", alignItems: "center", minHeight: "36px" }}>{label}</a>
                   ) : (

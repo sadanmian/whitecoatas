@@ -2,6 +2,7 @@ import { PRIVACY_SECTIONS } from "@/lib/content/privacy";
 import { ADDRESS, DOMAIN, EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_DISPLAY } from "@/lib/content/site";
 import { waLink } from "@/lib/whatsapp";
 import CookieDeclaration from "./CookieDeclaration";
+import CookieSettingsLink from "@/components/site/CookieSettingsLink";
 
 const P = { margin: "14px 0 0", fontSize: "18px", lineHeight: "1.65", color: "#2C3766" };
 const UL = { margin: "14px 0 0", padding: "0", listStyle: "none", fontSize: "18px", lineHeight: "1.5", color: "#2C3766" };
@@ -31,9 +32,9 @@ export default function PolicySections({ sections = PRIVACY_SECTIONS }) {
               ) : b.declaration ? (
                 <CookieDeclaration key={j} />
               ) : b.settings ? (
-                <a key={j} href="#" data-redacto-preferences="" className="d-btn" style={{ marginTop: "20px", display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 24px", borderRadius: "999px", background: "#1B4DBE", color: "#fff", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
+                <CookieSettingsLink key={j} className="d-btn" style={{ marginTop: "20px", display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 24px", borderRadius: "999px", background: "#1B4DBE", color: "#fff", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
                   {b.settings}
-                </a>
+                </CookieSettingsLink>
               ) : (
                 <p key={j} style={P}>{b.p}</p>
               )
