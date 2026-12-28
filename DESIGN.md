@@ -159,7 +159,8 @@ One easing for almost everything: `cubic-bezier(.16, 1, .3, 1)`. The headline st
   `components/site/MicroInteractions.jsx` and run only for a fine pointer without reduced motion.
 - **More enhancements (owner's go-ahead, 2026-12-13):** payment amounts and Fergana year totals
   roll in like an odometer (`components/site/Odometer.jsx`; the server renders the final figure);
-  a closed fee row shows a peek of its printed sheet beside a mouse pointer; a compare panel puts up
+  on wide screens with a mouse, a fixed panel beside the fee table shows the printed sheet of the
+  row being pointed at (owner's pick, 2026-12-28; it replaced a peek that followed the pointer); a compare panel puts up
   to three Russian universities side by side with the printed figures only, never added up or
   converted (`components/home/FeeCompare.jsx`); the call-back form shows the WhatsApp message live
   in a chat bubble; copy buttons beside the phone number and email (`components/site/CopyButton.jsx`);

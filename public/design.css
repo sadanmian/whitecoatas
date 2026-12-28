@@ -437,11 +437,22 @@ select.d-in{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:po
 .d-odo.armed .d-odo-strip{transform:translateY(0);transition:none}
 .d-odo.on .d-odo-strip{transform:translateY(calc(var(--d) * -10%));transition:transform 1.1s cubic-bezier(.2,.9,.25,1) calc(var(--k) * 70ms)}
 
-/* Fee sheet peek beside the pointer on a closed fee row (FeeList.jsx, mouse only). */
-.d-peek{position:fixed;left:0;top:0;z-index:60;width:132px;pointer-events:none;opacity:0;scale:.86;rotate:4deg;transition:opacity .16s ease,scale .22s cubic-bezier(.3,1.4,.5,1)}
-.d-peek.on{opacity:1;scale:1}
-.d-peek img{display:block;width:100%;height:auto;border-radius:8px;border:3px solid #fff;box-shadow:0 18px 34px -14px rgba(11,22,64,.55)}
-@media (prefers-reduced-motion:reduce){.d-peek{transition:opacity .12s}}
+/* Fee sheet preview beside the table (FeeList.jsx): wide screens with a mouse only. */
+.d-feewrap{margin-top:20px}
+.d-feepane{display:none}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+.d-feewrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:start}
+.d-feewrap .d-grid{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.12fr) 24px;gap:14px}
+.d-feepane{display:block;position:sticky;top:104px;padding:12px;border-radius:20px;background:#fff;border:1px solid #E3E8F3}
+}
+.d-feepane-sheet{position:relative;display:block;width:100%;aspect-ratio:989/1280;padding:0;border:0;border-radius:10px;overflow:hidden;background:#E8EEFC;cursor:pointer}
+.d-feepane-sheet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(.97);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.d-feepane-sheet img.on{opacity:1;transform:none}
+.d-feepane.open .d-feepane-sheet img.on{opacity:.35}
+.d-feepane.open .d-feepane-sheet{cursor:default}
+.d-feepane-name{margin:12px 2px 0;font-size:14px;font-weight:600;line-height:1.35}
+.d-feepane-note{margin:2px 2px 2px;font-size:13px;line-height:1.4;color:#3B4775}
+@media (prefers-reduced-motion:reduce){.d-feepane-sheet img{transition:opacity .15s;transform:none}}
 
 /* Country photo: swipe on touch screens, with six dots showing where you are. */
 .d-swipe{touch-action:pan-y}

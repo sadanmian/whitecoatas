@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "@/components/site/Button";
 import FeeCompare from "./FeeCompare";
 import { FEE_FILTERS, RUSSIA_FEES, SHEET_H, SHEET_W } from "@/lib/content/russia-fees";
@@ -15,28 +15,32 @@ export default function FeeList() {
   const [all, setAll] = useState(false);
   const [openRow, setOpenRow] = useState("");
   const [mounted, setMounted] = useState(() => new Set());
-  // Sheet peek: with a mouse, pointing at a closed row shows a small tilted thumbnail of its
-  // printed sheet beside the pointer. The thumbnail follows the pointer through its style,
-  // without re-rendering.
-  const [peek, setPeek] = useState(null);
-  const [canPeek, setCanPeek] = useState(false);
-  const peekRef = useRef(null);
+  // Sheet preview (owner's pick, 28 Dec 2026, "Fee row hover options" C): on a wide screen
+  // with a mouse, a fixed panel beside the table shows the printed sheet of the row being
+  // pointed at or focused, the first row's until then. The layout comes from CSS
+  // (.d-feewrap), so the table never jumps; the pictures mount only where the panel shows.
+  const [canPreview, setCanPreview] = useState(false);
+  const [preview, setPreview] = useState("");
+  const [seen, setSeen] = useState(() => new Set());
   useEffect(() => {
-    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => setCanPeek(mq.matches);
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1100px)");
+    const update = () => setCanPreview(mq.matches);
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
-  const movePeek = (e) => {
-    if (peekRef.current) peekRef.current.style.translate = `${e.clientX + 28}px ${e.clientY - 70}px`;
+  const show = (name) => {
+    setPreview(name);
+    setSeen((m) => (m.has(name) ? m : new Set(m).add(name)));
   };
 
   const collapsed = filter === "all" && !all;
   const rows = RUSSIA_FEES.filter((u) => filter === "all" || u.tag === filter).slice(0, collapsed ? 6 : 16);
 
+  const shown = rows.find((u) => u.name === preview) || rows[0];
+
   const toggle = (name) => {
-    setPeek(null);
+    if (canPreview) show(name);
     if (openRow === name) {
       setOpenRow("");
       return;
@@ -56,7 +60,6 @@ export default function FeeList() {
   const openSheet = (name) => {
     setFilter("all");
     setAll(true);
-    setPeek(null);
     setMounted((m) => new Set(m).add(name));
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
@@ -91,7 +94,8 @@ export default function FeeList() {
             </button>
           ))}
         </div>
-        <div style={{ marginTop: "20px", background: "#fff", border: "1px solid #E3E8F3", borderRadius: "20px", overflow: "hidden" }}>
+        <div className="d-feewrap">
+        <div style={{ background: "#fff", border: "1px solid #E3E8F3", borderRadius: "20px", overflow: "hidden" }}>
           <div className="d-grid d-rowh" aria-hidden="true" style={{ padding: "15px 20px", borderBottom: "1px solid #0B1640", fontSize: "13px", fontWeight: "600", color: "#3B4775" }}>
             <span>University</span>
             <span>Tuition a year</span>
@@ -110,9 +114,8 @@ export default function FeeList() {
                   aria-expanded={on}
                   aria-controls={panelId}
                   onClick={() => toggle(r.name)}
-                  onPointerEnter={canPeek && !on ? (e) => { movePeek(e); setPeek(r); } : undefined}
-                  onPointerMove={canPeek && !on ? movePeek : undefined}
-                  onPointerLeave={canPeek ? () => setPeek(null) : undefined}
+                  onPointerEnter={canPreview ? () => show(r.name) : undefined}
+                  onFocus={canPreview ? () => show(r.name) : undefined}
                 >
                   <span>
                     <span style={{ display: "block", fontSize: "17px", fontWeight: "600" }}>{r.name}</span>
@@ -148,11 +151,18 @@ export default function FeeList() {
             );
           })}
         </div>
-        {canPeek && (
-          <div ref={peekRef} className={`d-peek${peek ? " on" : ""}`} aria-hidden="true">
-            {peek && <Image src={peek.sheet} alt="" width={SHEET_W} height={SHEET_H} sizes="140px" />}
-          </div>
-        )}
+        {/* A visual aid beside the rows; the rows themselves stay the way to each sheet. */}
+        <div className={`d-feepane${shown && openRow === shown.name ? " open" : ""}`} aria-hidden="true">
+          <button type="button" tabIndex={-1} className="d-feepane-sheet" onClick={() => shown && openRow !== shown.name && toggle(shown.name)}>
+            {canPreview &&
+              rows
+                .filter((u) => u === shown || seen.has(u.name))
+                .map((u) => <Image key={u.name} className={u === shown ? "on" : undefined} src={u.sheet} alt="" width={SHEET_W} height={SHEET_H} sizes="220px" />)}
+          </button>
+          <p className="d-feepane-name">{shown?.name}</p>
+          <p className="d-feepane-note">{shown && openRow === shown.name ? "Open in the list." : "The printed sheet. Open the row to read it whole."}</p>
+        </div>
+        </div>
         {collapsed && (
           <div style={{ marginTop: "22px", display: "flex", justifyContent: "center" }}>
             <button type="button" className="d-chip" onClick={() => setAll(true)}>Show all sixteen</button>
