@@ -33,6 +33,9 @@ const EXPLORE = [
   ["Fergana Medical Institute", "/universities/fergana-medical-institute"],
   ["Download the brochure", BROCHURE_URL, true],
   ["Privacy policy", "/privacy-policy"],
+  // Opens the Redacto preference center (the banner is set to "Footer link only", so this
+  // link is how visitors change or withdraw consent; pages without it get Redacto's icon).
+  ["Cookie settings", "#", "cookie"],
 ];
 
 const ROW = { display: "flex", gap: "12px", alignItems: "flex-start" };
@@ -97,7 +100,9 @@ export default function SiteFooter({ credit, cta }) {
               <p className="d-foot-h">Explore</p>
               <div className="d-foot-links" style={{ fontSize: "15px" }}>
                 {EXPLORE.map(([label, href, plain]) =>
-                  plain ? (
+                  plain === "cookie" ? (
+                    <a key={label} href={href} data-redacto-preferences="" style={{ display: "flex", alignItems: "center", minHeight: "36px" }}>{label}</a>
+                  ) : plain ? (
                     <a key={label} href={href} style={{ display: "flex", alignItems: "center", minHeight: "36px" }}>{label}</a>
                   ) : (
                     <Link key={label} href={href} style={{ display: "flex", alignItems: "center", minHeight: "36px" }}>{label}</Link>

@@ -22,7 +22,9 @@ const instrument = Instrument_Sans({
   variable: "--font-instrument",
 });
 
-// Redacto consent / cookie script, loaded on every page.
+// Redacto consent / cookie script, loaded on every page. Redacto's install guide asks for it
+// at the top of <head>, above every other script, and not async: it has to run before any
+// tag that could set a cookie, so it can hold those tags until the visitor chooses.
 const REDACTO_SCRIPT_SRC =
   "https://cdn.redacto.tech/dist/redacto.min.js" +
   "?domain=https://staging.whitecoatas.in" +
@@ -87,10 +89,10 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts -- must block, see REDACTO_SCRIPT_SRC */}
+        <script src={REDACTO_SCRIPT_SRC} />
         {/* The design stylesheet is a static file on purpose: see the note at its top. */}
         <link rel="stylesheet" href={`/design.css?v=${cssVersion}`} />
-        <link rel="preconnect" href="https://cdn.redacto.tech" />
-        <script async src={REDACTO_SCRIPT_SRC} />
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body suppressHydrationWarning>
