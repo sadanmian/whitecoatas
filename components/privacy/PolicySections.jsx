@@ -1,17 +1,21 @@
 import { PRIVACY_SECTIONS } from "@/lib/content/privacy";
 import { ADDRESS, DOMAIN, EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_DISPLAY } from "@/lib/content/site";
 import { waLink } from "@/lib/whatsapp";
+import CookieDeclaration from "./CookieDeclaration";
 
 const P = { margin: "14px 0 0", fontSize: "18px", lineHeight: "1.65", color: "#2C3766" };
 const UL = { margin: "14px 0 0", padding: "0", listStyle: "none", fontSize: "18px", lineHeight: "1.5", color: "#2C3766" };
 
-// The nine sections. Each owns a named view timeline (--s1 to --s9) that the list reads.
-export default function PolicySections() {
+// A policy's sections (the privacy policy's by default). Each owns a named view timeline
+// (--s1, --s2, ...) that the "On this page" list reads. A block is { p }, { ul },
+// { declaration } (Redacto's live cookie list) or { settings } (opens Cookie settings);
+// p and list items may be text or JSX.
+export default function PolicySections({ sections = PRIVACY_SECTIONS }) {
   return (
     <div style={{ flex: "999 1 520px", minWidth: "0", maxWidth: "720px" }}>
-      {PRIVACY_SECTIONS.map((s, i) => {
+      {sections.map((s, i) => {
         const n = i + 1;
-        const last = n === PRIVACY_SECTIONS.length;
+        const last = n === sections.length;
         return (
           <section key={s.title} id={`p${n}`} className="p-sec" style={{ padding: last ? "36px 0 0" : "36px 0", borderTop: "1px solid #E3E8F3", viewTimeline: `--s${n} block` }}>
             <h2 style={{ margin: "0", fontFamily: "var(--font-bricolage), system-ui, sans-serif", fontSize: "clamp(26px,2.6vw,34px)", fontWeight: "700", letterSpacing: "-0.02em", lineHeight: "1.1" }}>
@@ -20,10 +24,16 @@ export default function PolicySections() {
             {s.blocks.map((b, j) =>
               b.ul ? (
                 <ul key={j} className="p-ul" style={UL}>
-                  {b.ul.map((li) => (
-                    <li key={li}>{li}</li>
+                  {b.ul.map((li, k) => (
+                    <li key={k}>{li}</li>
                   ))}
                 </ul>
+              ) : b.declaration ? (
+                <CookieDeclaration key={j} />
+              ) : b.settings ? (
+                <a key={j} href="#" data-redacto-preferences="" className="d-btn" style={{ marginTop: "20px", display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 24px", borderRadius: "999px", background: "#1B4DBE", color: "#fff", fontSize: "16px", fontWeight: "600", textDecoration: "none" }}>
+                  {b.settings}
+                </a>
               ) : (
                 <p key={j} style={P}>{b.p}</p>
               )

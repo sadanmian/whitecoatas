@@ -33,6 +33,7 @@ const EXPLORE = [
   ["Fergana Medical Institute", "/universities/fergana-medical-institute"],
   ["Download the brochure", BROCHURE_URL, true],
   ["Privacy policy", "/privacy-policy"],
+  ["Cookie policy", "/cookie-policy"],
   // Opens the Redacto preference center (the banner is set to "Footer link only", so this
   // link is how visitors change or withdraw consent; pages without it get Redacto's icon).
   ["Cookie settings", "#", "cookie"],

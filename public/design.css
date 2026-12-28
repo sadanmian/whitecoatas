@@ -484,3 +484,18 @@ html.d-vt .d-collage .d-vt-fergana{animation:d-drift linear both;animation-timel
 .d-cmp-sheet{margin-top:10px;min-height:44px;padding:0;border:0;background:none;color:#1B4DBE;font:600 15px 'Instrument Sans',system-ui,sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 .d-cmp-sheet:focus-visible{outline:3px solid #FF5B3A;outline-offset:3px;border-radius:4px}
 .d-row{scroll-margin-top:96px}
+
+/* Cookie policy page: room for Redacto's live cookie list (.p-decl) while it loads. */
+.p-decl{margin-top:22px;min-height:120px;font-size:15px;color:#0B1640}
+.p-decl .rdc-decl .rdc-decl__category{margin:20px 0 0;padding:clamp(18px,2.4vw,26px);border-radius:24px;background:#F5F7FC;border:1px solid #E3E8F3}
+.p-decl .rdc-decl .rdc-decl__title{margin:0;font-family:var(--font-bricolage),system-ui,sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.015em;color:#0B1640}
+.p-decl .rdc-decl .rdc-decl__desc{margin:6px 0 0;font-size:16px;line-height:1.55;color:#2C3766}
+.p-decl .rdc-decl .rdc-decl__impact{margin:4px 0 0;font-size:14px;line-height:1.5;color:#3B4775}
+.p-decl .rdc-decl .rdc-decl__subtitle{margin:18px 0 0;font-size:14px;font-weight:600;color:#0B1640}
+.p-decl .rdc-decl .rdc-decl__scroll{margin-top:12px;overflow-x:auto;border-radius:16px;background:#fff;border:1px solid #E3E8F3}
+.p-decl .rdc-decl .rdc-decl__table{width:100%;border-collapse:collapse;font:400 14px/1.45 var(--font-instrument),system-ui,sans-serif;color:#2C3766}
+.p-decl .rdc-decl .rdc-decl__table th{padding:11px 14px;text-align:left;font-size:13px;font-weight:600;color:#3B4775;border-bottom:1px solid #E3E8F3;white-space:nowrap}
+.p-decl .rdc-decl .rdc-decl__table td{padding:11px 14px;vertical-align:top;border-top:1px solid #EEF1F8;word-break:normal;overflow-wrap:normal}
+.p-decl .rdc-decl .rdc-decl__table tr:first-child td{border-top:0}
+.p-decl .rdc-decl .rdc-decl__table td:first-child{white-space:nowrap;font-weight:600;color:#0B1640}
+.p-decl .rdc-decl .rdc-decl__table td:first-child code{font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#0B1640;background:#EEF3FF;padding:2px 6px;border-radius:6px}
